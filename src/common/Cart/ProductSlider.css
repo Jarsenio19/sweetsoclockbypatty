@@ -1,0 +1,52 @@
+/* ===============================
+   PRODUCTS SLIDER
+================================ */
+
+.products-slider {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 7px 7px 25px;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* ===============================
+   SCROLLBAR
+================================ */
+
+.products-slider::-webkit-scrollbar {
+  height: 7px;
+}
+
+.products-slider::-webkit-scrollbar-track {
+  background: #e5e5e5;
+  border-radius: 10px;
+}
+
+.products-slider::-webkit-scrollbar-thumb {
+  background: var(--clr-primary-400);
+  border-radius: 10px;
+}
+
+.products-slider::-webkit-scrollbar-thumb:hover {
+  background: var(--clr-primary-500);
+}
+
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 600px) {
+
+  .products-slider {
+    gap: 15px;
+    padding-bottom: 20px;
+  }
+
+}

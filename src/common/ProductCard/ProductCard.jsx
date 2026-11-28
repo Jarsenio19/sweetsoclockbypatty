@@ -1,7 +1,20 @@
 
 import './ProductCard.css'
+import { useCart } from '../../context/CartContext'
 
-const ProductCard = ({ image, productType, name, price, onAddToCart }) => {
+const ProductCard = ({ image, productType, name, price }) => {
+
+  const { addToCart } = useCart();
+
+  const handleAddToCart = () => {
+    addToCart({
+      image,
+      productType,
+      name,
+      price
+    });
+  };
+
   return (
     <div className='sales-box'>
 
@@ -23,8 +36,6 @@ const ProductCard = ({ image, productType, name, price, onAddToCart }) => {
 
             <div className='price-row'>
               <h4 className='price1'>{price}</h4>
-
-              {/* Sale price if needed */}
               <h4 className='price2'>{price}</h4>
             </div>
           </div>
@@ -33,7 +44,7 @@ const ProductCard = ({ image, productType, name, price, onAddToCart }) => {
 
         <button
           className='add-to-cart'
-          onClick={onAddToCart}
+          onClick={handleAddToCart}
         >
           ADD TO CART
         </button>

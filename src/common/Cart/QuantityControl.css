@@ -1,0 +1,47 @@
+/* ===============================
+   QUANTITY CONTROL
+================================ */
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 153px;
+  height: 37px;
+  background: var(--clr-primary-400);
+}
+
+.quantity-control button {
+  width: 40px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.quantity-control button:hover {
+  opacity: 0.75;
+}
+
+.quantity-control span {
+  font-size: 16px;
+  color: white;
+}
+
+
+/* ===============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 400px) {
+
+  .quantity-control {
+    width: 130px;
+  }
+
+}
