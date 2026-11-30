@@ -61,11 +61,12 @@ const ShopSection = () => {
             filteredProducts.map((product, index) => (
 
               <ProductCard
-                key={index}
-                image={product.image}
-                productType={product.productType}
-                name={product.name}
-                price={product.price}
+                image={item.image}
+                hoverImage={item.hoverImage}
+                productType={item.productType}
+                name={item.name}
+                price={item.price}
+                onClick={() => navigate(`/product/${productIndex}`)}
               />
 
             ))

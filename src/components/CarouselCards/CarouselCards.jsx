@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import "./CarouselCards.css";
 
 import ProductCard from "../../common/ProductCard/ProductCard";
@@ -15,6 +16,7 @@ const CarouselCards = () => {
   const visibleCards = 3;
 
   const [index, setIndex] = useState(0);
+  const navigate = useNavigate();
 
   const next = () => {
     if (index < carouselCardsData.length - visibleCards) {
@@ -47,13 +49,15 @@ const CarouselCards = () => {
               transform: `translateX(-${index * (100 / visibleCards)}%)`,
             }}
           >
-            {carouselCardsData.map((item, index) => (
-              <div className="carousel-item" key={index}>
+            {carouselCardsData.map((item, productIndex) => (
+              <div className="carousel-item" key={productIndex}>
                 <ProductCard
                   image={item.image}
+                  hoverImage={item.hoverImage}
                   productType={item.productType}
                   name={item.name}
                   price={item.price}
+                  onClick={() => navigate(`/product/${productIndex}`)}
                 />
               </div>
             ))}

@@ -6,6 +6,7 @@ import SignIn from "./pages/SignIn";
 import Shop from "./pages/Shop";
 import Checkout from "./pages/Checkout";
 import ShipMultipleAddresses from "./pages/ShipMultipleAddresses";
+import ProductDetails from "./pages/ProductDetails";
 
 const App = () => {
   return (
@@ -15,6 +16,7 @@ const App = () => {
       <Route path="/shop" element={<Shop />} />
       <Route path="/checkout" element={<Checkout />} />
       <Route path="/ship-multiple-addresses" element={<ShipMultipleAddresses />} />
+      <Route path="/product/:id" element={<ProductDetails />} />
     </Routes>
   );
 };
