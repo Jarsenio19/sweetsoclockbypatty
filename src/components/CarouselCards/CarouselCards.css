@@ -1,44 +1,177 @@
+/* =========================
+   CAROUSEL CONTENT
+========================= */
+
 .carousel-content {
   margin: 10px;
 }
 
 .carousel-content h1 {
   font-family: "pokota";
+  margin-bottom: 5px;
 }
+
+.carousel-content h2 {
+  margin-top: 0;
+}
+
+/* =========================
+   CAROUSEL STAGE
+========================= */
+
+.carousel-stage {
+  position: relative;
+  width: 100%;
+  padding-bottom: 3.5rem;
+}
+
+/* =========================
+   CAROUSEL VIEWPORT
+========================= */
 
 .carousel-viewport {
   width: 100%;
   overflow: hidden;
   margin-top: 20px;
+
+  cursor: default;
+
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
+
+/* =========================
+   CAROUSEL TRACK
+========================= */
 
 .carousel-track {
   display: flex;
+  width: 100%;
+
   transition: transform 0.4s ease-in-out;
+
+  will-change: transform;
 }
+
+.carousel-viewport.dragging .carousel-track {
+  transition: none;
+}
+
+/* =========================
+   CAROUSEL ITEMS
+========================= */
 
 .carousel-item {
-  flex: 0 0 33.333%;
+  flex: 0 0 33.333333%;
+
+  min-width: 0;
+
   padding: 0 10px;
   box-sizing: border-box;
+
   display: flex;
   justify-content: center;
+
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
+/* =========================
+   PRODUCT CARD RESPONSIVE
+========================= */
+
+.carousel-item .sales-box {
+  width: 100%;
+  max-width: 350px;
+}
+
+/* =========================
+   CAROUSEL CONTROLS
+========================= */
+
 .carousel-controls {
-  margin-top: 25px;
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
   display: flex;
-  justify-content: center;
-  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  padding-left: 20px;
+  padding-right: 20px;
+
+  box-sizing: border-box;
+}
+
+/* =========================
+   NAVIGATION DOTS
+========================= */
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  background-color: var(--clr-neutral-100);
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  background-color: var(--clr-primary-400);
+  transform: scale(1.2);
+}
+
+.carousel-dot:hover {
+  background-color: var(--clr-primary-400);
+}
+
+/* =========================
+   NAVIGATION ARROWS
+========================= */
+
+.carousel-arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
   border: none;
   background: transparent;
-  font-size: 2rem;
+
+  font-size: var(--fs-800);
+
   cursor: pointer;
-  color: #5b3b1f;
-  transition: 0.3s;
+
+  color: var(--clr-primary-400);
+
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    color 0.3s ease;
 }
 
 .nav-btn:hover:not(:disabled) {
@@ -50,16 +183,88 @@
   cursor: not-allowed;
 }
 
-/* Tablet */
+/* =========================
+   PRODUCT IMAGE DRAG
+========================= */
+
+.carousel-viewport img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* =========================
+   TABLET
+========================= */
+
 @media (max-width: 768px) {
+
   .carousel-item {
     flex: 0 0 50%;
   }
+
+  .carousel-stage {
+    padding-bottom: 3rem;
+  }
+
+  .carousel-controls {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
 }
 
-/* Mobile */
+/* =========================
+   MOBILE
+========================= */
+
 @media (max-width: 480px) {
+
   .carousel-item {
     flex: 0 0 100%;
   }
+
+  .carousel-content {
+    margin: 5px;
+  }
+
+  .carousel-stage {
+    padding-bottom: 2.8rem;
+  }
+
+  .carousel-controls {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .nav-btn {
+    font-size: var(--fs-700);
+  }
+
+  .carousel-arrows {
+    gap: 8px;
+  }
+
+  .carousel-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .carousel-dots {
+    gap: 7px;
+  }
+
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .carousel-track,
+  .carousel-dot,
+  .nav-btn {
+    transition: none;
+  }
+
 }

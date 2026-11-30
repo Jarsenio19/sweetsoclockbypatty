@@ -8,16 +8,21 @@ import Checkout from "./pages/Checkout";
 import ShipMultipleAddresses from "./pages/ShipMultipleAddresses";
 import ProductDetails from "./pages/ProductDetails";
 
+import ScrollToTop from "./common/ScrollToTop/ScrollToTop";
+
 const App = () => {
   return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
-      <Route path="/signin" element={<SignIn />} />
-      <Route path="/shop" element={<Shop />} />
-      <Route path="/checkout" element={<Checkout />} />
-      <Route path="/ship-multiple-addresses" element={<ShipMultipleAddresses />} />
-      <Route path="/product/:id" element={<ProductDetails />} />
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/shop" element={<Shop />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/ship-multiple-addresses" element={<ShipMultipleAddresses />} />
+        <Route path="/product/:id" element={<ProductDetails />} />
+      </Routes>
+    </>
   );
 };
 

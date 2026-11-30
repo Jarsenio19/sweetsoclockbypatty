@@ -9,13 +9,14 @@ const ProductCard = ({
   productType,
   name,
   price,
-  onClick, // ADDED
+  onClick,
 }) => {
-
   const { addToCart } = useCart();
   const [isHovered, setIsHovered] = useState(false);
 
+  // ADD TO CART
   const handleAddToCart = (e) => {
+    e.preventDefault();
     e.stopPropagation();
 
     addToCart({
@@ -26,27 +27,37 @@ const ProductCard = ({
     });
   };
 
+  // PRODUCT NAVIGATION
+  const handleImageClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    onClick?.();
+  };
+
   return (
     <div className="sales-box">
 
       {/* PRODUCT IMAGE */}
-      <div
+
+      <button
+        type="button"
         className="product-image-wrapper"
+        onClick={handleImageClick}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        onClick={onClick} // ADDED
-        style={{ cursor: 'pointer' }}
+        aria-label={`View ${name} details`}
       >
-
         <img
           className="product-main-image"
           src={isHovered && hoverImage ? hoverImage : image}
           alt={name}
+          draggable="false"
         />
-
-      </div>
+      </button>
 
       {/* PRODUCT INFORMATION */}
+
       <div className="product-info fs-700 fw-regular text-neutral-100 bg-primary-400">
 
         <h3>{name}</h3>
@@ -69,15 +80,17 @@ const ProductCard = ({
 
         </div>
 
+        {/* ADD TO CART */}
+
         <button
           className="add-to-cart"
+          type="button"
           onClick={handleAddToCart}
         >
           ADD TO CART
         </button>
 
       </div>
-
     </div>
   );
 };

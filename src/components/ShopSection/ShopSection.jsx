@@ -1,5 +1,6 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import './ShopSection.css';
 
 import ProductCard from '../../common/ProductCard/ProductCard';
@@ -8,6 +9,8 @@ import ShopSidebar from './ShopSidebar';
 import { carouselCardsData } from '../../data/Data';
 
 const ShopSection = () => {
+
+  const navigate = useNavigate();
 
   // Search
   const [search, setSearch] = useState('');
@@ -58,18 +61,23 @@ const ShopSection = () => {
 
           {filteredProducts.length > 0 ? (
 
-            filteredProducts.map((product, index) => (
+            filteredProducts.map((product) => {
 
-              <ProductCard
-                image={item.image}
-                hoverImage={item.hoverImage}
-                productType={item.productType}
-                name={item.name}
-                price={item.price}
-                onClick={() => navigate(`/product/${productIndex}`)}
-              />
+              // Get the original product index
+              const productIndex = carouselCardsData.indexOf(product);
 
-            ))
+              return (
+                <ProductCard
+                  key={productIndex}
+                  image={product.image}
+                  hoverImage={product.hoverImage}
+                  productType={product.productType}
+                  name={product.name}
+                  price={product.price}
+                  onClick={() => navigate(`/product/${productIndex}`)}
+                />
+              );
+            })
 
           ) : (
 
