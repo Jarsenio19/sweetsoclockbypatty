@@ -2,9 +2,9 @@
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-import Logo from "../../common/Logo/Logo";
 import { checkoutData } from "../../data/Data";
 
+import CheckoutHeader from "../CheckoutContent/CheckoutHeader";
 import ExpressCheckout from "../CheckoutContent/ExpressCheckout";
 import ContactSection from "../CheckoutContent/ContactSection";
 
@@ -59,7 +59,9 @@ const ShipMultipleAddressesContent = () => {
     location.state?.email || ""
   );
 
-  const [emailOffers, setEmailOffers] = useState(false);
+  const [emailOffers, setEmailOffers] = useState(
+    location.state?.emailOffers || false
+  );
 
   // =========================================
   // SHIPPING ADDRESS STATES
@@ -85,31 +87,13 @@ const ShipMultipleAddressesContent = () => {
 
   const [billingAddress, setBillingAddress] = useState(
     location.state?.billingAddress || {
-      country: "United States",
-      firstName: "",
-      lastName: "",
-      address: "",
-      apartment: "",
-      city: "",
-      state: "",
-      zip: "",
-      phone: "",
+      ...checkoutData.defaultAddress,
     }
   );
 
   const [saveInformation, setSaveInformation] = useState(
     location.state?.saveInformation || false
   );
-
-  // UPDATE BILLING ADDRESS
-  const updateBilling = (e) => {
-    const { name, value } = e.target;
-
-    setBillingAddress((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
 
   // =========================================
   // DISCOUNT STATES
@@ -119,13 +103,26 @@ const ShipMultipleAddressesContent = () => {
   const [discountMessage, setDiscountMessage] = useState("");
 
   // =========================================
-  // UPDATE MAIN SHIPPING ADDRESS
+  // UPDATE SHIPPING ADDRESS
   // =========================================
 
   const updateShipping = (e) => {
     const { name, value } = e.target;
 
     setShippingAddress((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  // =========================================
+  // UPDATE BILLING ADDRESS
+  // =========================================
+
+  const updateBilling = (e) => {
+    const { name, value } = e.target;
+
+    setBillingAddress((prev) => ({
       ...prev,
       [name]: value,
     }));
@@ -239,7 +236,6 @@ const ShipMultipleAddressesContent = () => {
       return;
     }
 
-    // CHECK EVERY PRODUCT SHIPPING ADDRESS
     const hasInvalidAddress = cartItems.some((_, index) => {
       const addressId = productAddresses[index] || "main";
 
@@ -261,27 +257,25 @@ const ShipMultipleAddressesContent = () => {
       return;
     }
 
+    // =====================================
     // NAVIGATE TO CHECKOUT
+    // =====================================
+
     navigate("/checkout", {
       state: {
         ...location.state,
-
         cartItems,
 
-        // CONTACT
         email,
         emailOffers,
 
-        // PAYMENT
         paymentMethod,
 
-        // SHIPPING
         multipleAddresses: true,
         shippingAddress,
         additionalAddresses,
         productAddresses,
 
-        // BILLING
         billingAddress,
         saveInformation,
       },
@@ -295,7 +289,8 @@ const ShipMultipleAddressesContent = () => {
   if (!cartItems.length) {
     return (
       <div className="checkout-empty">
-        <Logo />
+
+        <CheckoutHeader showCart={false} />
 
         <h2>Your cart is empty</h2>
 
@@ -306,41 +301,33 @@ const ShipMultipleAddressesContent = () => {
         <button onClick={() => navigate("/shop")}>
           Continue shopping
         </button>
+
       </div>
     );
   }
 
   // =========================================
-  // MAIN COMPONENT
+  // MAIN SHIPPING PAGE
   // =========================================
 
   return (
     <div className="multi-address-container">
 
-      {/* =====================================
-          LEFT SIDE
-      ===================================== */}
+      {/* FULL WIDTH HEADER */}
+
+      <CheckoutHeader showCart={false} />
+
+      {/* LEFT SIDE - SHIPPING FORM */}
 
       <main className="multi-address-main">
 
         <div className="multi-address-wrapper">
 
-          {/* LOGO */}
-          <div className="multi-address-logo">
-            <Logo />
-          </div>
-
-          {/* EXPRESS CHECKOUT */}
           <ExpressCheckout
             setPaymentMethod={setPaymentMethod}
           />
 
-          {/* CHECKOUT FORM */}
           <form onSubmit={handleContinue}>
-
-            {/* =================================
-                CONTACT SECTION
-            ================================= */}
 
             <ContactSection
               email={email}
@@ -350,19 +337,13 @@ const ShipMultipleAddressesContent = () => {
               navigate={navigate}
             />
 
-            {/* =================================
-                MULTIPLE ADDRESS PRODUCT CARD
-            ================================= */}
-
             <div className="shipping-product-wrapper">
+
               <MultipleAddressShippingProductCard
                 cartItems={cartItems}
               />
-            </div>
 
-            {/* =================================
-                MULTIPLE ADDRESS PAYMENT
-            ================================= */}
+            </div>
 
             <MultipleAddressPayment
               billingAddress={billingAddress}
@@ -373,20 +354,12 @@ const ShipMultipleAddressesContent = () => {
               onNotNow={() => setSaveInformation(false)}
             />
 
-            {/* =================================
-                CONTINUE BUTTON
-            ================================= */}
-
             <button
               type="submit"
               className="multi-address-continue"
             >
               Continue to checkout
             </button>
-
-            {/* =================================
-                RETURN TO CART
-            ================================= */}
 
             <button
               type="button"
@@ -398,11 +371,8 @@ const ShipMultipleAddressesContent = () => {
 
           </form>
 
-          {/* =================================
-              FOOTER
-          ================================= */}
-
           <footer className="checkout-footer">
+
             {checkoutData.policies.map((policy) => (
               <a
                 key={policy}
@@ -411,14 +381,14 @@ const ShipMultipleAddressesContent = () => {
                 {policy}
               </a>
             ))}
+
           </footer>
 
         </div>
+
       </main>
 
-      {/* =====================================
-          RIGHT SIDE - ORDER SUMMARY
-      ===================================== */}
+      {/* RIGHT SIDE - ORDER SUMMARY */}
 
       <aside className="multi-address-summary">
 

@@ -6,7 +6,8 @@ import Logo from "../../common/Logo/Logo";
 import { checkoutData } from "../../data/Data";
 
 import "./CheckoutContent.css";
-import AddressFields from "./AddressFields";
+
+import CheckoutHeader from "./CheckoutHeader";
 import GiftMessage from "./GiftMessage";
 import OrderSummary from "./OrderSummary";
 import ContactSection from "./ContactSection";
@@ -18,15 +19,24 @@ const CheckoutContent = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
+  // =========================================
   // CART DATA
+  // =========================================
+
   const cartItems = location.state?.cartItems || [];
 
+  // =========================================
   // PRICE CONVERSION
+  // =========================================
+
   const getPrice = (price) => {
     return Number(String(price).replace(/[^0-9.]/g, "")) || 0;
   };
 
+  // =========================================
   // TOTALS
+  // =========================================
+
   const subtotal = cartItems.reduce(
     (total, item) =>
       total + getPrice(item.price) * item.quantity,
@@ -36,7 +46,10 @@ const CheckoutContent = () => {
   const shipping = checkoutData.shipping.price;
   const total = subtotal + shipping;
 
+  // =========================================
   // FORM STATES
+  // =========================================
+
   const [email, setEmail] = useState("");
   const [discountCode, setDiscountCode] = useState("");
   const [discountMessage, setDiscountMessage] = useState("");
@@ -44,12 +57,17 @@ const CheckoutContent = () => {
   const [sameBilling, setSameBilling] = useState(false);
   const [emailOffers, setEmailOffers] = useState(false);
 
-
+  // =========================================
   // GIFT MESSAGE STATES
+  // =========================================
+
   const [giftMessageEnabled, setGiftMessageEnabled] = useState(false);
   const [giftMessage, setGiftMessage] = useState("");
 
+  // =========================================
   // MULTIPLE SHIPPING ADDRESSES
+  // =========================================
+
   const [multipleAddresses, setMultipleAddresses] = useState(
     location.state?.multipleAddresses ?? false
   );
@@ -65,7 +83,10 @@ const CheckoutContent = () => {
     ...checkoutData.defaultAddress,
   });
 
+  // =========================================
   // UPDATE SHIPPING ADDRESS
+  // =========================================
+
   const updateShipping = (e) => {
     const { name, value } = e.target;
 
@@ -75,7 +96,10 @@ const CheckoutContent = () => {
     }));
   };
 
+  // =========================================
   // UPDATE BILLING ADDRESS
+  // =========================================
+
   const updateBilling = (e) => {
     const { name, value } = e.target;
 
@@ -85,7 +109,10 @@ const CheckoutContent = () => {
     }));
   };
 
+  // =========================================
   // UPDATE ADDITIONAL SHIPPING ADDRESS
+  // =========================================
+
   const updateAdditionalAddress = (id, e) => {
     const { name, value } = e.target;
 
@@ -98,12 +125,18 @@ const CheckoutContent = () => {
     );
   };
 
+  // =========================================
   // ENABLE / DISABLE MULTIPLE ADDRESSES
+  // =========================================
+
   const toggleMultipleAddresses = () => {
     setMultipleAddresses((prev) => !prev);
   };
 
+  // =========================================
   // ASSIGN ADDRESS TO PRODUCT
+  // =========================================
+
   const assignProductAddress = (index, addressId) => {
     setProductAddresses((prev) => ({
       ...prev,
@@ -111,7 +144,10 @@ const CheckoutContent = () => {
     }));
   };
 
+  // =========================================
   // ADD NEW SHIPPING ADDRESS
+  // =========================================
+
   const addShippingAddress = () => {
     setAdditionalAddresses((prev) => [
       ...prev,
@@ -130,7 +166,10 @@ const CheckoutContent = () => {
     ]);
   };
 
+  // =========================================
   // REMOVE ADDITIONAL SHIPPING ADDRESS
+  // =========================================
+
   const removeShippingAddress = (id) => {
     setAdditionalAddresses((prev) =>
       prev.filter((address) => address.id !== id)
@@ -140,44 +179,18 @@ const CheckoutContent = () => {
       const updated = {};
 
       Object.entries(prev).forEach(([index, addressId]) => {
-        updated[index] = addressId === id ? "main" : addressId;
+        updated[index] =
+          addressId === id ? "main" : addressId;
       });
 
       return updated;
     });
   };
 
-  {/* ADDITIONAL ADDRESSES */ }
-  {
-    additionalAddresses.map((address, index) => (
-      <div
-        className="additional-address-card"
-        key={address.id}
-      >
-        <div className="address-card-heading">
-          <h4>Shipping address {index + 2}</h4>
-
-          <button
-            type="button"
-            onClick={() => removeShippingAddress(address.id)}
-          >
-            Remove
-          </button>
-        </div>
-
-        <AddressFields
-          address={address}
-          onChange={(e) =>
-            updateAdditionalAddress(address.id, e)
-          }
-          countries={checkoutData.countries}
-        />
-      </div>
-    ))
-  }
-
-
+  // =========================================
   // DISCOUNT CODE
+  // =========================================
+
   const applyDiscount = () => {
     if (!discountCode.trim()) {
       setDiscountMessage("Please enter a discount code.");
@@ -186,9 +199,10 @@ const CheckoutContent = () => {
     }
   };
 
-
-
+  // =========================================
   // PAYMENT SUBMISSION
+  // =========================================
+
   const handlePayment = (e) => {
     e.preventDefault();
 
@@ -221,7 +235,9 @@ const CheckoutContent = () => {
       );
 
       if (unassignedProducts.length > 0) {
-        alert("Please complete the shipping addresses for all products.");
+        alert(
+          "Please complete the shipping addresses for all products."
+        );
         return;
       }
     }
@@ -241,10 +257,14 @@ const CheckoutContent = () => {
     alert("Checkout information completed!");
   };
 
+  // =========================================
   // EMPTY CART
+  // =========================================
+
   if (!cartItems.length) {
     return (
       <div className="checkout-empty">
+
         <Logo />
 
         <h2>Your cart is empty</h2>
@@ -256,22 +276,30 @@ const CheckoutContent = () => {
         <button onClick={() => navigate("/shop")}>
           Continue shopping
         </button>
+
       </div>
     );
   }
 
+  // =========================================
+  // CHECKOUT PAGE
+  // =========================================
+
   return (
     <div className="checkout-container">
 
-      {/* LEFT SIDE */}
+      {/* REUSABLE HEADER */}
+      <CheckoutHeader />
+
+      {/* =================================
+          LEFT SIDE - CHECKOUT FORM
+      ================================= */}
+
       <main className="checkout-main">
+
         <div className="checkout-form-wrapper">
 
-          {/* LOGO */}
-          <div className="checkout-logo">
-            <Logo />
-          </div>
-
+          {/* EXPRESS CHECKOUT */}
           <ExpressCheckout
             setPaymentMethod={setPaymentMethod}
           />
@@ -295,7 +323,6 @@ const CheckoutContent = () => {
               setGiftMessage={setGiftMessage}
             />
 
-
             {/* DELIVERY */}
             <DeliverySection
               multipleAddresses={multipleAddresses}
@@ -311,7 +338,6 @@ const CheckoutContent = () => {
               cartItems={cartItems}
               countries={checkoutData.countries}
             />
-
 
             {/* PAYMENT */}
             <PaymentSection
@@ -336,6 +362,7 @@ const CheckoutContent = () => {
 
           {/* FOOTER */}
           <footer className="checkout-footer">
+
             {checkoutData.policies.map((policy) => (
               <a
                 key={policy}
@@ -344,12 +371,17 @@ const CheckoutContent = () => {
                 {policy}
               </a>
             ))}
+
           </footer>
 
         </div>
+
       </main>
 
-      {/* RIGHT SIDE - ORDER SUMMARY */}
+      {/* =================================
+          RIGHT SIDE - ORDER SUMMARY
+      ================================= */}
+
       <OrderSummary
         cartItems={cartItems}
         getPrice={getPrice}
@@ -361,6 +393,7 @@ const CheckoutContent = () => {
         discountMessage={discountMessage}
         applyDiscount={applyDiscount}
       />
+
     </div>
   );
 };

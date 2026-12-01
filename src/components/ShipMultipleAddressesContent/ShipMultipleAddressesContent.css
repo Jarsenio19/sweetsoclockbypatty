@@ -1,5 +1,6 @@
 /* =========================================
    MULTIPLE ADDRESS PAGE
+   SAME HEADER GRID AS CHECKOUT
 ========================================= */
 
 .multi-address-container {
@@ -8,10 +9,16 @@
   --checkout-muted: #777;
 
   display: grid;
+
+  /* SAME AS CHECKOUT */
   grid-template-columns: 50% 50%;
+
+  align-items: stretch;
+
   min-height: 100vh;
   background: #fff;
   color: #303030;
+
   font-family: var(--ff-body);
   font-size: 15px;
 }
@@ -21,102 +28,203 @@
 }
 
 /* =========================================
-   LEFT SIDE
+   HEADER
+   SPANS BOTH GRID COLUMNS
+========================================= */
+
+.multi-address-container .checkout-header {
+  grid-column: 1 / -1;
+
+  width: 100%;
+  height: 106px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+
+  background: #fff;
+  border-bottom: 1px solid #dedede;
+
+  position: relative;
+  z-index: 10;
+}
+
+/* =========================================
+   HEADER LOGO
+========================================= */
+
+.multi-address-container .checkout-header-logo {
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.multi-address-container .checkout-header-logo .logo {
+  width: 150px;
+  height: 65px;
+}
+
+.multi-address-container .checkout-header-logo .logo img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* =========================================
+   HEADER SHOPPING BAG
+========================================= */
+
+.multi-address-container .checkout-header-cart {
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--clr-primary-400);
+}
+
+.multi-address-container .checkout-header-cart svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
+
+/* =========================================
+   LEFT SIDE - SHIPPING FORM
 ========================================= */
 
 .multi-address-main {
   min-width: 0;
-  padding: 0 35px 45px;
   background: #fff;
+
+  padding: 35px 35px 45px;
 }
 
 .multi-address-wrapper {
   width: 100%;
   max-width: 560px;
+
   margin-left: auto;
+  margin-right: 0;
 }
 
 /* =========================================
-   LOGO
+   SHIPPING PRODUCT WRAPPER
 ========================================= */
 
-.multi-address-logo {
-  height: 85px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  border-bottom: 1px solid #eee;
-  margin: 0 -35px 30px;
-  padding: 0 35px;
-}
-
-.multi-address-logo .logo {
-  width: 145px;
-  height: 60px;
-}
-
-.multi-address-logo .logo img {
+.shipping-product-wrapper {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  margin-bottom: 25px;
 }
 
 /* =========================================
-   HEADING
+   GENERAL CHECKOUT SECTIONS
 ========================================= */
 
-.multi-address-heading {
+.multi-address-container .checkout-section {
   margin-bottom: 30px;
 }
 
-.multi-address-heading h2 {
-  font-size: 23px;
+.multi-address-container .checkout-section h3 {
+  font-size: 18px;
   font-weight: var(--fw-bold);
-  margin: 0 0 8px;
-}
 
-.multi-address-heading p {
-  color: var(--checkout-muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0;
+  margin: 0 0 13px;
 }
 
 /* =========================================
-   ADDRESS INFORMATION
+   INPUTS
 ========================================= */
 
-.multi-address-info {
-  padding: 20px;
-  margin-top: 25px;
+.multi-address-container .checkout-section input:not([type="checkbox"]):not([type="radio"]),
+.multi-address-container .checkout-section select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+
+  padding: 0 14px;
+  margin-bottom: 10px;
+
   border: 1px solid var(--checkout-border);
   border-radius: 8px;
+
   background: #fff;
-}
+  color: #303030;
 
-.multi-address-info h4 {
-  margin: 0 0 8px;
-  font-size: 16px;
-}
-
-.multi-address-info>p {
-  color: var(--checkout-muted);
-  font-size: 13px;
-  line-height: 1.6;
-  margin: 0 0 18px;
-}
-
-.multi-address-count {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0;
-  border-top: 1px solid #eee;
+  font-family: var(--ff-body);
   font-size: 14px;
+
+  outline: none;
+
+  transition: border-color .2s ease;
 }
 
-.multi-address-count strong {
-  font-size: 15px;
+.multi-address-container .checkout-section input:focus,
+.multi-address-container .checkout-section select:focus {
+  border-color: var(--checkout-accent);
+}
+
+.multi-address-container .checkout-section input::placeholder {
+  color: #888;
+}
+
+/* =========================================
+   INPUT ROWS
+========================================= */
+
+.multi-address-container .checkout-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.multi-address-container .checkout-input-row>* {
+  flex: 1;
+  min-width: 0;
+}
+
+.multi-address-container .checkout-location-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+/* =========================================
+   CHECKBOXES
+========================================= */
+
+.multi-address-container .checkout-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 8px 0 15px;
+
+  font-size: 13px;
+}
+
+.multi-address-container .checkout-checkbox input {
+  width: 17px;
+  height: 17px;
+
+  margin: 0;
+
+  accent-color: var(--checkout-accent);
+
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SHIPPING PRODUCT CARD
+========================================= */
+
+.shipping-product-wrapper {
+  margin-bottom: 25px;
 }
 
 /* =========================================
@@ -126,35 +234,57 @@
 .multi-address-continue {
   width: 100%;
   height: 52px;
-  margin-top: 25px;
-  border: none;
-  border-radius: 7px;
-  background: var(--clr-primary-400);
+
+  margin-top: 20px;
+
+  border: 0;
+  border-radius: 8px;
+
+  background: var(--checkout-accent);
   color: #fff;
-  font-size: 15px;
+
+  font-family: var(--ff-body);
+  font-size: 16px;
   font-weight: var(--fw-bold);
+
   cursor: pointer;
-  transition: opacity .2s ease;
+
+  transition:
+    opacity .2s ease,
+    transform .2s ease;
 }
 
 .multi-address-continue:hover {
   opacity: .88;
 }
 
+.multi-address-continue:active {
+  transform: scale(.99);
+}
+
 /* =========================================
-   BACK BUTTON
+   RETURN TO CART
 ========================================= */
 
 .multi-address-back {
   width: 100%;
-  padding: 14px;
+  height: 48px;
+
+  padding: 0 14px;
   margin-top: 10px;
+
   border: 1px solid var(--checkout-border);
-  border-radius: 7px;
+  border-radius: 8px;
+
   background: #fff;
   color: #303030;
+
+  font-family: var(--ff-body);
   font-size: 14px;
+
   cursor: pointer;
+
+  transition: background .2s ease;
 }
 
 .multi-address-back:hover {
@@ -162,12 +292,14 @@
 }
 
 /* =========================================
-   RIGHT SIDE
+   RIGHT SIDE - ORDER SUMMARY
 ========================================= */
 
 .multi-address-summary {
   min-width: 0;
+
   background: #f5f5f5;
+
   padding: 40px 35px;
 }
 
@@ -179,13 +311,80 @@
   display: flex;
   flex-wrap: wrap;
   gap: 15px;
-  padding: 30px 0;
+
+  padding: 25px 0;
 }
 
 .multi-address-container .checkout-footer a {
-  color: var(--clr-primary-400);
+  color: var(--checkout-accent);
+
   font-size: 12px;
   text-decoration: none;
+
+  transition: opacity .2s ease;
+}
+
+.multi-address-container .checkout-footer a:hover {
+  opacity: .7;
+  text-decoration: underline;
+}
+
+/* =========================================
+   EMPTY CART
+========================================= */
+
+.checkout-empty {
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  text-align: center;
+
+  font-family: var(--ff-body);
+}
+
+.checkout-empty .logo {
+  width: 150px;
+  margin-bottom: 30px;
+}
+
+.checkout-empty .logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.checkout-empty h2 {
+  font-size: 26px;
+}
+
+.checkout-empty p {
+  color: #777;
+  font-size: 15px;
+}
+
+.checkout-empty button {
+  padding: 15px 28px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: var(--checkout-accent);
+  color: white;
+
+  font-family: var(--ff-body);
+  font-size: 15px;
+
+  cursor: pointer;
+}
+
+.checkout-empty button:hover {
+  opacity: .88;
 }
 
 /* =========================================
@@ -193,22 +392,28 @@
 ========================================= */
 
 @media (max-width: 1100px) {
-  .multi-address-container {
-    grid-template-columns: 50% 50%;
+
+  .multi-address-container .checkout-header {
+    height: 95px;
+  }
+
+  .multi-address-container .checkout-header-logo .logo {
+    width: 140px;
+    height: 60px;
   }
 
   .multi-address-main {
-    padding: 0 25px 35px;
+    padding: 30px 25px 35px;
   }
 
-  .multi-address-logo {
-    margin-inline: -25px;
-    padding-inline: 25px;
+  .multi-address-wrapper {
+    max-width: 520px;
   }
 
   .multi-address-summary {
     padding: 35px 25px;
   }
+
 }
 
 /* =========================================
@@ -216,28 +421,41 @@
 ========================================= */
 
 @media (max-width: 768px) {
+
   .multi-address-container {
     grid-template-columns: 1fr;
   }
 
+  .multi-address-container .checkout-header {
+    grid-column: 1;
+    height: 85px;
+  }
+
+  .multi-address-container .checkout-header-logo .logo {
+    width: 130px;
+    height: 55px;
+  }
+
+  .multi-address-container .checkout-header-cart svg {
+    width: 21px;
+    height: 21px;
+  }
+
   .multi-address-main {
-    padding: 0 25px 35px;
+    padding: 25px 25px 35px;
   }
 
   .multi-address-wrapper {
     max-width: 560px;
-    margin: auto;
-  }
 
-  .multi-address-logo {
-    height: 75px;
-    margin-inline: -25px;
-    padding-inline: 25px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .multi-address-summary {
     padding: 30px 25px;
   }
+
 }
 
 /* =========================================
@@ -245,20 +463,38 @@
 ========================================= */
 
 @media (max-width: 480px) {
+
+  .multi-address-container .checkout-header {
+    height: 75px;
+  }
+
+  .multi-address-container .checkout-header-logo .logo {
+    width: 115px;
+    height: 50px;
+  }
+
   .multi-address-main {
-    padding-inline: 16px;
+    padding: 20px 16px 30px;
   }
 
-  .multi-address-logo {
-    margin-inline: -16px;
-    padding-inline: 16px;
+  .multi-address-container .checkout-location-row {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .multi-address-heading h2 {
-    font-size: 20px;
+  .multi-address-container .checkout-location-row input:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .multi-address-container .checkout-input-row {
+    gap: 7px;
+  }
+
+  .multi-address-container .checkout-footer {
+    gap: 12px;
   }
 
   .multi-address-summary {
     padding: 25px 16px;
   }
+
 }
