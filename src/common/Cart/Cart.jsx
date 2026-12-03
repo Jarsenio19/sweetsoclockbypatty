@@ -4,7 +4,7 @@ import { useNavigate } from "react-router";
 
 import { IoCartOutline } from "react-icons/io5";
 
-import { carouselCardsData } from "../../data/Data";
+import { carouselCardsData } from "../../data/ProductData";
 import { useCart } from "../../context/CartContext";
 
 import CartItem from "./CartItem";

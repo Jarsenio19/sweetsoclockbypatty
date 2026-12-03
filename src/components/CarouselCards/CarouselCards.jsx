@@ -10,7 +10,7 @@ import {
   FaCircleChevronRight,
 } from "react-icons/fa6";
 
-import { carouselCardsData } from "../../data/Data";
+import { carouselCardsData } from "../../data/ProductData";
 
 const CarouselCards = () => {
   const navigate = useNavigate();

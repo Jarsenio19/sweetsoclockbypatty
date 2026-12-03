@@ -88,29 +88,28 @@ export const cards = [
 // ===============================
 // DROPDOWN DATA
 // ===============================
-
 export const dropdownData = {
   shop: {
     columns: [
       {
         title: "SHOP BY PRODUCT",
         links: [
-          "Cookies",
-          "Bakery",
-          "Limited Edition",
-          "Merch",
-          "Shop All",
+          { label: "Cookies", category: "cookies" },
+          { label: "Bakery", category: "bakery" },
+          { label: "Limited Edition", category: "limited-edition" },
+          { label: "Merch", category: "merch" },
+          { label: "Shop All", category: "all" },
         ],
       },
       {
         title: "SHOP GIFTING",
         links: [
-          "Baskets",
-          "Gift Sets",
-          "Party Favors",
-          "Corporate Gifting",
-          "Events",
-          "Shop All Gifts",
+          { label: "Baskets", category: "gifting" },
+          { label: "Gift Sets", category: "gifting" },
+          { label: "Party Favors", category: "gifting" },
+          { label: "Corporate Gifting", category: "gifting" },
+          { label: "Events", category: "gifting" },
+          { label: "Shop All Gifts", category: "gifting" },
         ],
       },
     ],
@@ -121,11 +120,11 @@ export const dropdownData = {
       {
         title: "SHOP COOKIES",
         links: [
-          "Chocolate Chip Cookies",
-          "Classic Cookies",
-          "Cookie Assortments",
-          "Limited Edition",
-          "Shop All Cookies",
+          { label: "Chocolate Chip Cookies", category: "cookies" },
+          { label: "Classic Cookies", category: "cookies" },
+          { label: "Cookie Assortments", category: "cookies" },
+          { label: "Limited Edition", category: "limited-edition" },
+          { label: "Shop All Cookies", category: "cookies" },
         ],
       },
     ],
@@ -136,75 +135,16 @@ export const dropdownData = {
       {
         title: "SHOP BAKERY",
         links: [
-          "Brownies",
-          "Cakes",
-          "Pastries",
-          "Bakery Favorites",
-          "Shop All Bakery",
-        ],
-      },
-    ],
-  },
-
-  gifting: {
-    columns: [
-      {
-        title: "SHOP GIFTS",
-        links: [
-          "Gift Baskets",
-          "Gift Sets",
-          "Cookie Gifts",
-          "Party Favors",
-          "Shop All Gifts",
-        ],
-      },
-      {
-        title: "SPECIAL OCCASIONS",
-        links: [
-          "Birthday Gifts",
-          "Holiday Gifts",
-          "Thank You Gifts",
-          "Corporate Gifts",
-        ],
-      },
-    ],
-  },
-
-  story: {
-    columns: [
-      {
-        title: "OUR STORY",
-        links: [
-          "Baked Better",
-        ],
-      },
-    ],
-  },
-
-  corporate: {
-    columns: [
-      {
-        title: "CORPORATE GIFTING",
-        links: [
-          "Corporate Gift Boxes",
-          "Custom Gifts",
-          "Business Orders",
-          "Bulk Orders",
-        ],
-      },
-      {
-        title: "BUSINESS SERVICES",
-        links: [
-          "Personalized Gifts",
-          "Client Appreciation",
-          "Employee Gifts",
-          "Contact Us",
+          { label: "Brownies", category: "bakery" },
+          { label: "Cakes", category: "bakery" },
+          { label: "Pastries", category: "bakery" },
+          { label: "Bakery Favorites", category: "bakery" },
+          { label: "Shop All Bakery", category: "bakery" },
         ],
       },
     ],
   },
 };
-
 // ===============================
 // NAVIGATION
 // ===============================
@@ -225,89 +165,6 @@ export const navItems = [
 import Product1 from "../assets/Product/Product1.png";
 import Product2 from "../assets/Product/Product2.png";
 import Product3 from "../assets/Product/Product3.png";
-
-// ===============================
-// SHOP PRODUCTS
-// ===============================
-
-export const carouselCardsData = [
-  {
-    image: Product1,
-    hoverImage: Product2,
-    productType: "COOKIES",
-    name: "Wedding Favors",
-    price: "$45",
-  },
-  {
-    image: Product2,
-    hoverImage: Product3,
-    productType: "COOKIES",
-    name: "OG Chocolate Chip",
-    price: "$18",
-  },
-  {
-    image: Product3,
-    hoverImage: Product1,
-    productType: "COOKIES",
-    name: "Double Chocolate Chip",
-    price: "$15",
-  },
-  {
-    image: Product1,
-    hoverImage: Product3,
-    productType: "COOKIES",
-    name: "Sugar Cookies",
-    price: "$20",
-  },
-  {
-    image: Product2,
-    hoverImage: Product1,
-    productType: "COOKIES",
-    name: "Red Velvet",
-    price: "$22",
-  },
-  {
-    image: Product3,
-    hoverImage: Product2,
-    productType: "COOKIES",
-    name: "Peanut Butter",
-    price: "$19",
-  },
-];
-
-// ===============================
-// SHOP FILTER OPTIONS
-// ===============================
-
-// PRODUCT LINE
-export const categories = [
-  "Bakery Items",
-  "Cookies",
-  "Gifting",
-  "Merch",
-];
-
-// FLAVOR
-export const flavors = [
-  "Chocolate",
-  "Vanilla",
-  "Peanut Butter",
-  "Sugar",
-];
-
-// DIETARY OPTIONS
-export const dietaryOptions = [
-  "Gluten Free",
-  "Nut Free",
-  "Vegan",
-];
-
-// BASKET OPTIONS
-export const basketOptions = [
-  "Cookies",
-  "Brownies",
-  "Assorted Treats",
-];
 
 
 

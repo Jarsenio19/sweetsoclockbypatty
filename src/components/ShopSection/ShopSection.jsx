@@ -1,23 +1,31 @@
 
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useState, useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
 import './ShopSection.css';
 
 import ProductCard from '../../common/ProductCard/ProductCard';
 import ShopSidebar from './ShopSidebar';
 
-import { carouselCardsData } from '../../data/Data';
+import { carouselCardsData } from '../../data/ProductData';
 
 const ShopSection = () => {
 
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
-  // Search
+  const category = searchParams.get('category') || 'all';
+
   const [search, setSearch] = useState('');
 
-  // Selected filters
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedFlavors, setSelectedFlavors] = useState([]);
+
+  // Update selected category when URL changes
+  useEffect(() => {
+    setSelectedCategories(
+      category === 'all' ? [] : [category]
+    );
+  }, [category]);
 
   // Filter products
   const filteredProducts = carouselCardsData.filter((product) => {
@@ -27,10 +35,8 @@ const ShopSection = () => {
       .includes(search.toLowerCase());
 
     const matchesCategory =
-      selectedCategories.length === 0 ||
-      selectedCategories.some((category) =>
-        category.toUpperCase() === product.productType.toUpperCase()
-      );
+      category === 'all' ||
+      product.productType.toLowerCase() === category.toLowerCase();
 
     const matchesFlavor =
       selectedFlavors.length === 0 ||
@@ -44,7 +50,6 @@ const ShopSection = () => {
   return (
     <section className="shop-contents">
 
-      {/* SIDEBAR */}
       <ShopSidebar
         search={search}
         setSearch={setSearch}
@@ -52,9 +57,9 @@ const ShopSection = () => {
         setSelectedCategories={setSelectedCategories}
         selectedFlavors={selectedFlavors}
         setSelectedFlavors={setSelectedFlavors}
+        category={category}
       />
 
-      {/* PRODUCT CONTENT */}
       <div className="shop-product-content">
 
         <div className="shop-product-grid">
@@ -63,7 +68,6 @@ const ShopSection = () => {
 
             filteredProducts.map((product) => {
 
-              // Get the original product index
               const productIndex = carouselCardsData.indexOf(product);
 
               return (

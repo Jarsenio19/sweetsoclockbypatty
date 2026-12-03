@@ -1,5 +1,6 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router';
 import './ShopSidebar.css';
 
 import {
@@ -7,7 +8,7 @@ import {
   flavors,
   dietaryOptions,
   basketOptions,
-} from '../../data/Data';
+} from '../../data/ProductData';
 
 const ShopSidebar = ({
   search,
@@ -16,9 +17,12 @@ const ShopSidebar = ({
   setSelectedCategories,
   selectedFlavors,
   setSelectedFlavors,
+  category,
 }) => {
 
-  // Sidebar accordion
+  const navigate = useNavigate();
+
+  // SIDEBAR ACCORDION
   const [openFilters, setOpenFilters] = useState({
     productLine: true,
     flavor: false,
@@ -26,7 +30,14 @@ const ShopSidebar = ({
     basket: false,
   });
 
-  // Toggle filter section
+  // SYNC CATEGORY WITH URL
+  useEffect(() => {
+    setSelectedCategories(
+      category === 'all' ? [] : [category]
+    );
+  }, [category, setSelectedCategories]);
+
+  // TOGGLE FILTER SECTION
   const toggleFilter = (filter) => {
     setOpenFilters((prev) => ({
       ...prev,
@@ -34,16 +45,17 @@ const ShopSidebar = ({
     }));
   };
 
-  // Toggle category
-  const toggleCategory = (category) => {
-    setSelectedCategories((prev) =>
-      prev.includes(category)
-        ? prev.filter((item) => item !== category)
-        : [...prev, category]
-    );
+  // TOGGLE CATEGORY
+  const toggleCategory = (categoryValue) => {
+
+    if (selectedCategories.includes(categoryValue)) {
+      navigate('/shop');
+    } else {
+      navigate(`/shop?category=${categoryValue.toLowerCase().replace(/\s+/g, '-')}`);
+    }
   };
 
-  // Toggle flavor
+  // TOGGLE FLAVOR
   const toggleFlavor = (flavor) => {
     setSelectedFlavors((prev) =>
       prev.includes(flavor)
@@ -52,17 +64,32 @@ const ShopSidebar = ({
     );
   };
 
+  // FORMAT BREADCRUMB
+  const formatCategory = (value) => {
+    if (!value || value === 'all') return 'All';
+
+    return value
+      .split('-')
+      .map((word) =>
+        word.charAt(0).toUpperCase() + word.slice(1)
+      )
+      .join(' ');
+  };
+
   return (
     <aside className="shop-sidebar">
 
       {/* BREADCRUMB */}
+
       <div className="shop-breadcrumb">
         <h2>
-          Shop <span>/</span> <strong>All</strong>
+          Shop <span>/</span>
+          <strong>{formatCategory(category)}</strong>
         </h2>
       </div>
 
       {/* SEARCH */}
+
       <div className="shop-search-box">
 
         <input
@@ -90,6 +117,7 @@ const ShopSidebar = ({
       </div>
 
       {/* PRODUCT LINE */}
+
       <div className="shop-filter-group">
 
         <button
@@ -107,17 +135,26 @@ const ShopSidebar = ({
         {openFilters.productLine && (
           <div className="shop-filter-options">
 
-            {categories.map((category) => (
-              <label key={category}>
-                <input
-                  type="checkbox"
-                  checked={selectedCategories.includes(category)}
-                  onChange={() => toggleCategory(category)}
-                />
+            {categories.map((categoryValue) => {
 
-                {category}
-              </label>
-            ))}
+              const categorySlug = categoryValue
+                .toLowerCase()
+                .replace(/\s+/g, '-');
+
+              return (
+                <label key={categoryValue}>
+
+                  <input
+                    type="checkbox"
+                    checked={category === categorySlug}
+                    onChange={() => toggleCategory(categorySlug)}
+                  />
+
+                  {categoryValue}
+
+                </label>
+              );
+            })}
 
           </div>
         )}
@@ -125,6 +162,7 @@ const ShopSidebar = ({
       </div>
 
       {/* FLAVOR */}
+
       <div className="shop-filter-group">
 
         <button
@@ -144,6 +182,7 @@ const ShopSidebar = ({
 
             {flavors.map((flavor) => (
               <label key={flavor}>
+
                 <input
                   type="checkbox"
                   checked={selectedFlavors.includes(flavor)}
@@ -151,6 +190,7 @@ const ShopSidebar = ({
                 />
 
                 {flavor}
+
               </label>
             ))}
 
@@ -160,6 +200,7 @@ const ShopSidebar = ({
       </div>
 
       {/* DIETARY CONSIDERATION */}
+
       <div className="shop-filter-group">
 
         <button
@@ -179,8 +220,11 @@ const ShopSidebar = ({
 
             {dietaryOptions.map((option) => (
               <label key={option}>
+
                 <input type="checkbox" />
+
                 {option}
+
               </label>
             ))}
 
@@ -190,6 +234,7 @@ const ShopSidebar = ({
       </div>
 
       {/* BASKET CONTENTS */}
+
       <div className="shop-filter-group">
 
         <button
@@ -209,8 +254,11 @@ const ShopSidebar = ({
 
             {basketOptions.map((option) => (
               <label key={option}>
+
                 <input type="checkbox" />
+
                 {option}
+
               </label>
             ))}
 

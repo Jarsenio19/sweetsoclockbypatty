@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { useParams, Navigate } from 'react-router';
-import { carouselCardsData } from '../../data/Data';
+import { carouselCardsData } from '../../data/ProductData';
 import { useCart } from '../../context/CartContext';
 import './ProductDetailsContent.css';
 

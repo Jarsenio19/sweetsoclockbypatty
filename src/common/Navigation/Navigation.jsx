@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -49,7 +50,7 @@ const Navigation = () => {
     setActiveDropdown(null);
   };
 
-  // HANDLE NAVIGATION
+  // HANDLE MAIN NAVIGATION
   const handleNavigation = (item) => {
     if (item.path) {
       closeDropdown();
@@ -57,6 +58,22 @@ const Navigation = () => {
     } else {
       toggleDropdown(item.key);
     }
+  };
+
+  // HANDLE DROPDOWN LINK NAVIGATION
+  const handleDropdownNavigation = (link) => {
+
+    const category = link.category;
+
+    if (!category) return;
+
+    if (category === "all") {
+      navigate("/shop");
+    } else {
+      navigate(`/shop?category=${category}`);
+    }
+
+    closeDropdown();
   };
 
   return (
@@ -100,29 +117,39 @@ const Navigation = () => {
                   id={`dropdown-${item.key}`}
                   className={`nav-dropdown ${isActive ? "show" : ""}`}
                 >
+
                   {columns.map((column, index) => (
                     <div
                       className="dropdown-column"
                       key={`${item.key}-${index}`}
                     >
+
                       <h4>{column.title}</h4>
 
                       <ul>
+
                         {column.links.map((link, linkIndex) => (
                           <li
                             key={`${item.key}-${index}-${linkIndex}`}
-                            onClick={closeDropdown}
+                            onClick={() =>
+                              handleDropdownNavigation(link)
+                            }
                           >
+
                             {linkIndex === column.links.length - 1 ? (
-                              <strong>{link}</strong>
+                              <strong>{link.label}</strong>
                             ) : (
-                              link
+                              link.label
                             )}
+
                           </li>
                         ))}
+
                       </ul>
+
                     </div>
                   ))}
+
                 </div>
               )}
 
