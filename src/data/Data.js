@@ -214,7 +214,7 @@ export const navItems = [
   { label: "Cookies", key: "cookies" },
   { label: "Bakery", key: "bakery" },
   { label: "Gifting", key: "gifting" },
-  { label: "Our Story", key: "story" },
+  { label: "Our Story", key: "story", path: "/our-story" },
   { label: "Corporate Gifting", key: "corporate" },
 ];
 
@@ -372,3 +372,51 @@ export const checkoutData = {
     phone: "",
   },
 };
+
+// ===============================
+// OUR STORY SECTIONS
+// ===============================
+
+import StoryImage1 from "../assets/Cookies.png";
+import StoryImage2 from "../assets/Card/Design1.png";
+import StoryImage3 from "../assets/Card/Design2.png";
+import StoryImage4 from "../assets/Card/Design3.png";
+
+export const storySectionData = [
+  {
+    id: "story-1",
+    subtitle: "WHAT SETS US APART",
+    title: "The Bake Shop Way",
+    description:
+      "What makes our treats so deeply delicious? It's our commitment to uncompromising quality and bake-craft. We believe in nourishing the soul and delighting the world with exceptional taste experiences.",
+    image: StoryImage1,
+    imageAlt: "Freshly baked cookies",
+  },
+  {
+    id: "story-2",
+    subtitle: "OUR PASSION",
+    title: "Baked With Love",
+    description:
+      "Every treat is made with passion, dedication, and attention to detail. We believe that the best moments are made sweeter with something delicious to share.",
+    image: StoryImage2,
+    imageAlt: "Our bakery creations",
+  },
+  {
+    id: "story-3",
+    subtitle: "OUR PROMISE",
+    title: "Quality In Every Bite",
+    description:
+      "From selecting ingredients to perfecting every recipe, quality is at the heart of everything we do. Every bite is an experience worth remembering.",
+    image: StoryImage3,
+    imageAlt: "Our premium baked products",
+  },
+  {
+    id: "story-4",
+    subtitle: "MADE TO BE SHARED",
+    title: "Sweet Moments Together",
+    description:
+      "Whether it's a celebration, a thoughtful gift, or an everyday treat, we create delicious moments that bring people closer together.",
+    image: StoryImage4,
+    imageAlt: "Sweet treats for sharing",
+  },
+];

@@ -1,5 +1,5 @@
-
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router";
 
 import { dropdownData, navItems } from "../../data/Data";
 
@@ -9,6 +9,7 @@ const Navigation = () => {
   const [activeDropdown, setActiveDropdown] = useState(null);
 
   const navRef = useRef(null);
+  const navigate = useNavigate();
 
   // CLOSE DROPDOWN WHEN CLICKING OUTSIDE
   useEffect(() => {
@@ -31,15 +32,8 @@ const Navigation = () => {
     document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener(
-        "mousedown",
-        handleClickOutside
-      );
-
-      document.removeEventListener(
-        "keydown",
-        handleEscape
-      );
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
@@ -53,6 +47,16 @@ const Navigation = () => {
   // CLOSE DROPDOWN
   const closeDropdown = () => {
     setActiveDropdown(null);
+  };
+
+  // HANDLE NAVIGATION
+  const handleNavigation = (item) => {
+    if (item.path) {
+      closeDropdown();
+      navigate(item.path);
+    } else {
+      toggleDropdown(item.key);
+    }
   };
 
   return (
@@ -69,9 +73,11 @@ const Navigation = () => {
             <li
               className="nav-item"
               key={item.key}
-              onMouseEnter={() =>
-                setActiveDropdown(item.key)
-              }
+              onMouseEnter={() => {
+                if (!item.path) {
+                  setActiveDropdown(item.key);
+                }
+              }}
               onMouseLeave={closeDropdown}
             >
 
@@ -79,9 +85,8 @@ const Navigation = () => {
 
               <button
                 type="button"
-                className={`nav-link ${isActive ? "active" : ""
-                  }`}
-                onClick={() => toggleDropdown(item.key)}
+                className={`nav-link ${isActive ? "active" : ""}`}
+                onClick={() => handleNavigation(item)}
                 aria-expanded={isActive}
                 aria-controls={`dropdown-${item.key}`}
               >
@@ -90,42 +95,36 @@ const Navigation = () => {
 
               {/* DROPDOWN */}
 
-              <div
-                id={`dropdown-${item.key}`}
-                className={`nav-dropdown ${isActive ? "show" : ""
-                  }`}
-              >
+              {!item.path && (
+                <div
+                  id={`dropdown-${item.key}`}
+                  className={`nav-dropdown ${isActive ? "show" : ""}`}
+                >
+                  {columns.map((column, index) => (
+                    <div
+                      className="dropdown-column"
+                      key={`${item.key}-${index}`}
+                    >
+                      <h4>{column.title}</h4>
 
-                {columns.map((column, index) => (
-                  <div
-                    className="dropdown-column"
-                    key={`${item.key}-${index}`}
-                  >
-
-                    <h4>{column.title}</h4>
-
-                    <ul>
-                      {column.links.map(
-                        (link, linkIndex) => (
+                      <ul>
+                        {column.links.map((link, linkIndex) => (
                           <li
                             key={`${item.key}-${index}-${linkIndex}`}
                             onClick={closeDropdown}
                           >
-                            {linkIndex ===
-                              column.links.length - 1 ? (
+                            {linkIndex === column.links.length - 1 ? (
                               <strong>{link}</strong>
                             ) : (
                               link
                             )}
                           </li>
-                        )
-                      )}
-                    </ul>
-
-                  </div>
-                ))}
-
-              </div>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
 
             </li>
           );

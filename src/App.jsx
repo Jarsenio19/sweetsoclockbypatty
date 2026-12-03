@@ -9,6 +9,7 @@ import ShipMultipleAddresses from "./pages/ShipMultipleAddresses";
 import ProductDetails from "./pages/ProductDetails";
 
 import ScrollToTop from "./common/ScrollToTop/ScrollToTop";
+import OurStory from "./pages/OurStory";
 
 const App = () => {
   return (
@@ -20,6 +21,7 @@ const App = () => {
         <Route path="/shop" element={<Shop />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/ship-multiple-addresses" element={<ShipMultipleAddresses />} />
+        <Route path="/our-story" element={<OurStory />} />
         <Route path="/product/:id" element={<ProductDetails />} />
       </Routes>
     </>
