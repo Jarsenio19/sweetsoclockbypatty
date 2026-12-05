@@ -20,24 +20,37 @@ const ShopSection = () => {
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedFlavors, setSelectedFlavors] = useState([]);
 
-  // Update selected category when URL changes
+  // Update selected categories when URL changes
   useEffect(() => {
     setSelectedCategories(
-      category === 'all' ? [] : [category]
+      category === 'all' ? [] : [category.toUpperCase()]
     );
   }, [category]);
 
   // Filter products
   const filteredProducts = carouselCardsData.filter((product) => {
 
+    // Search filter
     const matchesSearch = product.name
       .toLowerCase()
       .includes(search.toLowerCase());
 
-    const matchesCategory =
-      category === 'all' ||
-      product.productType.toLowerCase() === category.toLowerCase();
+    // Normalize product categories
+    const productCategories = Array.isArray(product.productType)
+      ? product.productType
+      : [product.productType];
 
+    // Category filter
+    const matchesCategory =
+      selectedCategories.length === 0 ||
+      selectedCategories.some((selectedCategory) =>
+        productCategories.some(
+          (type) =>
+            type.toLowerCase() === selectedCategory.toLowerCase()
+        )
+      );
+
+    // Flavor filter
     const matchesFlavor =
       selectedFlavors.length === 0 ||
       selectedFlavors.some((flavor) =>
@@ -75,7 +88,11 @@ const ShopSection = () => {
                   key={productIndex}
                   image={product.image}
                   hoverImage={product.hoverImage}
-                  productType={product.productType}
+                  productType={
+                    Array.isArray(product.productType)
+                      ? product.productType[0]
+                      : product.productType
+                  }
                   name={product.name}
                   price={product.price}
                   onClick={() => navigate(`/product/${productIndex}`)}

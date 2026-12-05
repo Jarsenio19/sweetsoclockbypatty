@@ -3,24 +3,76 @@
 // PRODUCT IMAGES
 // ===============================
 
-import Product1 from "../assets/Product/Product1.png";
-import Product2 from "../assets/Product/Product2.png";
-import Product3 from "../assets/Product/Product3.png";
-import GlutenFreeChocolateChipCookies from "../assets/Product/GlutenFreeChocolateChipCookies.png";
-import ButterCrunchCookies from "../assets/Product/ButterCrunchCookies.png";
-import LemonCookies from "../assets/Product/LemonCookies.png";
-import OatmeaRaisinCookies from "../assets/Product/OatmeaRaisinCookies.png";
-import SaltedCaramelChocolateChipCookies from "../assets/Product/SaltedCaramelChocolateChipCookies.png";
-import SoftBakedDarkChocolateChunkCookies from "../assets/Product/SoftBakedDarkChocolateChunkCookies.png";
-import SoftBakedDoubleChocolateChipCookies from "../assets/Product/SoftBakedDoubleChocolateChipCookies.png";
-import WalnutChocolateChipCookies from "../assets/Product/WalnutChocolateChipCookies.png";
-import WhiteChocolateMacadamiaNutCookies from "../assets/Product/WhiteChocolateMacadamiaNutCookies.png";
-import HolidayCookieGiftBox from "../assets/Product/HolidayCookieGiftBox.png";
+import Product1 from "../assets/Product/Cookies/Product1.png";
+import Product2 from "../assets/Product/Cookies/Product2.png";
+import Product3 from "../assets/Product/Cookies/Product3.png";
+import GlutenFreeChocolateChipCookies from "../assets/Product/Cookies/GlutenFreeChocolateChipCookies.png";
+import ButterCrunchCookies from "../assets/Product/Cookies/ButterCrunchCookies.png";
+import LemonCookies from "../assets/Product/Cookies/LemonCookies.png";
+import OatmeaRaisinCookies from "../assets/Product/Cookies/OatmeaRaisinCookies.png";
+import SaltedCaramelChocolateChipCookies from "../assets/Product/Cookies/SaltedCaramelChocolateChipCookies.png";
+import SoftBakedDarkChocolateChunkCookies from "../assets/Product/Cookies/SoftBakedDarkChocolateChunkCookies.png";
+import SoftBakedDoubleChocolateChipCookies from "../assets/Product/Cookies/SoftBakedDoubleChocolateChipCookies.png";
+import WalnutChocolateChipCookies from "../assets/Product/Cookies/WalnutChocolateChipCookies.png";
+import WhiteChocolateMacadamiaNutCookies from "../assets/Product/Cookies/WhiteChocolateMacadamiaNutCookies.png";
+
+import HolidayCookieGiftBox from "../assets/Product/Gifting/HolidayCookieGiftBox.png";
+import HolidayGiftSet from "../assets/Product/Gifting/HolidayGiftSet.png";
+import HolidayBasket from "../assets/Product/Gifting/HolidayBasket.png";
+import BestofSouthampton from "../assets/Product/Gifting/BestofSouthampton.png";
+import PartyFavors from "../assets/Product/Gifting/PartyFavors.png";
+import PattysCookieAssortmentGiftBox from "../assets/Product/Gifting/PattysCookieAssortmentGiftBox.png";
+import CookieBasket from "../assets/Product/Gifting/CookieBasket.png";
+import ChocolateLoversBasket from "../assets/Product/Gifting/ChocolateLoversBasket.png";
+import PattysFavorites from "../assets/Product/Gifting/PattysFavorites.png";
+import DessertGiftSet from "../assets/Product/Gifting/DessertGiftSet.png";
+import DigitalGiftCard from "../assets/Product/Gifting/DigitalGiftCard.png";
+import BakeryGiftSet from "../assets/Product/Gifting/BakeryGiftSet.png";
+import PattysBakeShopBrewforTwo from "../assets/Product/Gifting/PattysBakeShopBrewforTwo.png";
+
+import PecanPie from "../assets/Product/Bakery/PecanPie.png";
+
+// ===============================
+// SHOP FILTER OPTIONS
+// ===============================
+
+export const categories = [
+  "Bakery Items",
+  "Cookies",
+  "Gifting",
+  "Merch",
+];
+
+export const flavors = [
+  "Chocolate",
+  "Vanilla",
+  "Peanut Butter",
+  "Sugar",
+];
+
+export const dietaryOptions = [
+  "Gluten Free",
+  "Nut Free",
+  "Vegan",
+];
+
+export const basketOptions = [
+  "Cookies",
+  "Brownies",
+  "Assorted Treats",
+];
 
 
 // ===============================
 // SHOP PRODUCTS
 // ===============================
+
+
+
+// ===============================
+// COOKIES
+// ===============================
+
 
 export const carouselCardsData = [
   {
@@ -137,38 +189,111 @@ export const carouselCardsData = [
   {
     image: HolidayCookieGiftBox,
     hoverImage: Product2,
-    productType: "GIFTING",
+    productType: ["GIFTING", "BAKERY"],
     name: "Holiday Cookie Gift Box",
-    price: "$18",
+    price: "$14",
   },
+  {
+    image: HolidayGiftSet,
+    hoverImage: Product2,
+    productType: ["GIFTING", "BAKERY"],
+    name: "Holiday Gift Set",
+    price: "$80",
+  },
+  {
+    image: HolidayBasket,
+    hoverImage: Product2,
+    productType: "GIFTING",
+    name: "Holiday Basket",
+    price: "$65",
+  },
+  {
+    image: BestofSouthampton,
+    hoverImage: Product2,
+    productType: "GIFTING",
+    name: "Best of Southampton",
+    price: "$85",
+  },
+  {
+    image: PartyFavors,
+    hoverImage: Product2,
+    productType: "GIFTING",
+    name: "Party Favors",
+    price: "$45",
+  },
+  {
+    image: PattysCookieAssortmentGiftBox,
+    hoverImage: Product2,
+    productType: "GIFTING",
+    name: "Patty's Cookie Assortment Gift Box",
+    price: "$15",
+  },
+  {
+    image: CookieBasket,
+    hoverImage: Product2,
+    productType: "GIFTING",
+    name: "Cookie Basket",
+    price: "$35",
+  },
+  {
+    image: ChocolateLoversBasket,
+    hoverImage: Product2,
+    productType: "GIFTING",
+    name: "Chocolate Lovers Basket",
+    price: "$45",
+  },
+  {
+    image: PattysFavorites,
+    hoverImage: Product2,
+    productType: "GIFTING",
+    name: "Patty's Favorites",
+    price: "$45",
+  },
+  {
+    image: DessertGiftSet,
+    hoverImage: Product2,
+    productType: ["GIFTING", "BAKERY"],
+    name: "Dessert GiftSet",
+    price: "$65",
+  },
+  {
+    image: DigitalGiftCard,
+    hoverImage: Product2,
+    productType: "GIFTING",
+    name: "Digital Gift Card",
+    price: "$65",
+  },
+  {
+    image: BakeryGiftSet,
+    hoverImage: Product2,
+    productType: ["GIFTING", "BAKERY"],
+    name: "Bakery Gift Set",
+    price: "$65",
+  },
+  {
+    image: PattysBakeShopBrewforTwo,
+    hoverImage: Product2,
+    productType: "GIFTING",
+    name: "Patty's Bake Shop Brew for Two",
+    price: "$65",
+  },
+
+
+  // ===============================
+  // GIFTING
+  // ===============================
+
+  {
+    image: PecanPie,
+    hoverImage: Product2,
+    productType: "BAKERY",
+    name: "Pecan Pie",
+    price: "$32",
+  },
+
+
+
+
 ];
 
-// ===============================
-// SHOP FILTER OPTIONS
-// ===============================
 
-export const categories = [
-  "Bakery Items",
-  "Cookies",
-  "Gifting",
-  "Merch",
-];
-
-export const flavors = [
-  "Chocolate",
-  "Vanilla",
-  "Peanut Butter",
-  "Sugar",
-];
-
-export const dietaryOptions = [
-  "Gluten Free",
-  "Nut Free",
-  "Vegan",
-];
-
-export const basketOptions = [
-  "Cookies",
-  "Brownies",
-  "Assorted Treats",
-];

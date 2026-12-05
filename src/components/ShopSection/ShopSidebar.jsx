@@ -1,6 +1,5 @@
 
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router';
 import './ShopSidebar.css';
 
 import {
@@ -20,8 +19,6 @@ const ShopSidebar = ({
   category,
 }) => {
 
-  const navigate = useNavigate();
-
   // SIDEBAR ACCORDION
   const [openFilters, setOpenFilters] = useState({
     productLine: true,
@@ -30,12 +27,6 @@ const ShopSidebar = ({
     basket: false,
   });
 
-  // SYNC CATEGORY WITH URL
-  useEffect(() => {
-    setSelectedCategories(
-      category === 'all' ? [] : [category]
-    );
-  }, [category, setSelectedCategories]);
 
   // TOGGLE FILTER SECTION
   const toggleFilter = (filter) => {
@@ -47,14 +38,12 @@ const ShopSidebar = ({
 
   // TOGGLE CATEGORY
   const toggleCategory = (categoryValue) => {
-
-    if (selectedCategories.includes(categoryValue)) {
-      navigate('/shop');
-    } else {
-      navigate(`/shop?category=${categoryValue.toLowerCase().replace(/\s+/g, '-')}`);
-    }
+    setSelectedCategories((prev) =>
+      prev.includes(categoryValue)
+        ? prev.filter((item) => item !== categoryValue)
+        : [...prev, categoryValue]
+    );
   };
-
   // TOGGLE FLAVOR
   const toggleFlavor = (flavor) => {
     setSelectedFlavors((prev) =>
@@ -146,10 +135,9 @@ const ShopSidebar = ({
 
                   <input
                     type="checkbox"
-                    checked={category === categorySlug}
-                    onChange={() => toggleCategory(categorySlug)}
+                    checked={selectedCategories.includes(categoryValue.toUpperCase())}
+                    onChange={() => toggleCategory(categoryValue.toUpperCase())}
                   />
-
                   {categoryValue}
 
                 </label>
