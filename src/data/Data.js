@@ -145,6 +145,7 @@ export const dropdownData = {
     ],
   },
 };
+
 // ===============================
 // NAVIGATION
 // ===============================
@@ -157,15 +158,6 @@ export const navItems = [
   { label: "Our Story", key: "story", path: "/our-story" },
   { label: "Corporate Gifting", key: "corporate" },
 ];
-
-// ===============================
-// PRODUCT IMAGES
-// ===============================
-
-import Product1 from "../assets/Product/Product1.png";
-import Product2 from "../assets/Product/Product2.png";
-import Product3 from "../assets/Product/Product3.png";
-
 
 
 // ===============================
