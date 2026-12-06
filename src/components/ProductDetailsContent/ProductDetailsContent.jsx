@@ -17,15 +17,18 @@ const ProductDetailsContent = () => {
 
   const { addToCart } = useCart();
 
+  // INVALID PRODUCT ID
   if (!Number.isInteger(Number(id)) || Number(id) < 0 || !product) {
     return <Navigate to="/" replace />;
   }
 
+  // PRODUCT IMAGES
   const productImages = [
     product.image,
     product.hoverImage,
   ].filter(Boolean);
 
+  // ADD TO CART
   const handleAddToCart = () => {
     for (let i = 0; i < quantity; i++) {
       addToCart({
@@ -44,25 +47,34 @@ const ProductDetailsContent = () => {
       <div className="product-gallery">
 
         <div className="product-thumbnails">
+
           {productImages.map((image, index) => (
             <button
               key={index}
-              className={`thumbnail ${selectedImage === index ? 'active' : ''}`}
+              className={`thumbnail ${selectedImage === index ? 'active' : ''
+                }`}
               onClick={() => setSelectedImage(index)}
             >
-              <img src={image} alt={`${product.name} view ${index + 1}`} />
+              <img
+                src={image}
+                alt={`${product.name} view ${index + 1}`}
+              />
             </button>
           ))}
+
         </div>
 
         <div className="product-main-image">
+
           <img
             src={productImages[selectedImage]}
             alt={product.name}
           />
+
         </div>
 
       </div>
+
 
       {/* PRODUCT INFORMATION */}
       <div className="product-information">
@@ -72,11 +84,17 @@ const ProductDetailsContent = () => {
           <div className="product-heading">
 
             <div className="product-rating">
-              <span className="stars">★★★★★</span>
+
+              <span className="stars">
+                ★★★★★
+              </span>
+
               <span>4.7 (47)</span>
+
               <button className="review-link">
                 Write a review
               </button>
+
             </div>
 
             <h1>{product.name}</h1>
@@ -89,6 +107,7 @@ const ProductDetailsContent = () => {
 
         </div>
 
+
         {/* DESCRIPTION */}
         <div className="product-description">
 
@@ -97,14 +116,11 @@ const ProductDetailsContent = () => {
           </span>
 
           <p>
-            Add a delicious touch to your special day with our
-            {` ${product.name} `}from Tate's Bake Shop.
-            Each favor features delicious cookies packed with
-            rich flavor. A sweet way to thank your guests
-            for celebrating with you!
+            {product.description || "N/A"}
           </p>
 
         </div>
+
 
         {/* WHAT'S INCLUDED */}
         <div className="product-accordion">
@@ -114,23 +130,34 @@ const ProductDetailsContent = () => {
             onClick={() => setIsIncludedOpen(!isIncludedOpen)}
             aria-expanded={isIncludedOpen}
           >
-            <span>WHAT'S INCLUDED</span>
 
-            <span className={`accordion-arrow ${isIncludedOpen ? 'rotated' : ''}`}>
+            <span>
+              WHAT'S INCLUDED
+            </span>
+
+            <span
+              className={`accordion-arrow ${isIncludedOpen ? 'rotated' : ''
+                }`}
+            >
               ▼
             </span>
+
           </button>
 
           {isIncludedOpen && (
+
             <div className="accordion-content">
+
               <p>
-                Delicious {product.name} cookies,
-                carefully prepared and packaged for you.
+                {product.included || "N/A"}
               </p>
+
             </div>
+
           )}
 
         </div>
+
 
         {/* PRODUCT TYPE */}
         <div className="product-type">
@@ -139,9 +166,14 @@ const ProductDetailsContent = () => {
             PRODUCT TYPE
           </span>
 
-          <p>{product.productType}</p>
+          <p>
+            {Array.isArray(product.productType)
+              ? product.productType.join(', ')
+              : product.productType}
+          </p>
 
         </div>
+
 
         {/* PRODUCT ACTIONS */}
         <div className="product-actions">
@@ -151,14 +183,18 @@ const ProductDetailsContent = () => {
             <button
               onClick={() => setQuantity(Math.max(1, quantity - 1))}
               disabled={quantity === 1}
+              aria-label="Decrease quantity"
             >
               −
             </button>
 
-            <span>{String(quantity).padStart(2, '0')}</span>
+            <span>
+              {String(quantity).padStart(2, '0')}
+            </span>
 
             <button
               onClick={() => setQuantity(quantity + 1)}
+              aria-label="Increase quantity"
             >
               +
             </button>
