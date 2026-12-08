@@ -25,6 +25,15 @@ import GlutenFreeGingerZingerCookies from "../assets/Product/Cookies/GlutenFreeG
 import ChocolateLoversCookieVariety from "../assets/Product/Cookies/ChocolateLoversCookieVariety.png";
 import MintChocolateChipCookies from "../assets/Product/Cookies/MintChocolateChipCookies.png";
 import TinyPattysChocolateChipCookies from "../assets/Product/Cookies/TinyPattysChocolateChipCookies.png";
+import SnickerdoodleCookies from "../assets/Product/Cookies/SnickerdoodleCookies.png";
+import CookieBarkVarietyPack from "../assets/Product/Cookies/CookieBarkVarietyPack.png";
+import TinyPattysGlutenFreeChocolateChipCookies from "../assets/Product/Cookies/TinyPattysGlutenFreeChocolateChipCookies.png";
+import GlutenFreeLemonCookies from "../assets/Product/Cookies/GlutenFreeLemonCookies.png";
+import SoftBakedVarietyPack from "../assets/Product/Cookies/SoftBakedVarietyPack.png";
+import TinyPattysSnickerdoodleCookies from "../assets/Product/Cookies/TinyPattysSnickerdoodleCookies.png";
+import ChocolateChipCookieSnackPacks from "../assets/Product/Cookies/ChocolateChipCookieSnackPacks.png";
+import GlutenFreeOatmealRaisinCookies from "../assets/Product/Cookies/GlutenFreeOatmealRaisinCookies.png";
+import GlutenFreeOatmealRaisinCookies2 from "../assets/Product/Cookies/GlutenFreeOatmealRaisinCookies2.png";
 
 import HolidayCookieGiftBox from "../assets/Product/Gifting/HolidayCookieGiftBox.png";
 import HolidayGiftSet from "../assets/Product/Gifting/HolidayGiftSet.png";
@@ -406,6 +415,78 @@ export const carouselCardsData = [
     price: "$18",
     description: "Tiny Tate's Chocolate Chip Cookies 3 Packs deliver the same irresistible flavor of our Signature Chocolate Chip Cookies, just bite sized! Grab a bag of bite sized, craft baked bliss, now in a convenient resealable pack. Perfect for snacking!",
     included: "3 Bags of Tiny Tate's Chocolate Chip Cookies",
+  },
+  {
+    image: SnickerdoodleCookies,
+    hoverImage: ChocolateChipCookies,
+    productType: "COOKIES",
+    name: "Snickerdoodle Cookies",
+    price: "$18",
+    description: "Savor the irresistible charm of our Tate's Bake Shop Snickerdoodle Cookies, where a perfect blend of cinnamon and sugar creates a nostalgic, melt-in-your-mouth experience. Each cookie delivers a comforting sweetness and just the right hint of spice.",
+    included: "3 Bags of Snickerdoodle Cookies",
+  },
+  {
+    image: CookieBarkVarietyPack,
+    hoverImage: ChocolateChipCookies,
+    productType: "COOKIES",
+    name: "Cookie Bark Variety Pack",
+    price: "$24",
+    description: "Our delicious Cookie Bark, available in 2 flavors, now in 1 variety pack! We’ve taken our signature crispy chocolate chip cookies and covered them in rich chocolate. The result is a delicious, snackable treat. Whether you prefer dark chocolate with sea salt or milk chocolate with a white chocolate drizzle – we have something for everyone.",
+    included: "2 Bags of Milk Chocolate Cookie Bark, 2 Bags of Dark Chocolate Cookie Bark",
+  },
+  {
+    image: TinyPattysGlutenFreeChocolateChipCookies,
+    hoverImage: ChocolateChipCookies,
+    productType: "COOKIES",
+    name: "Tiny Tate's Gluten Free Chocolate Chip Cookies",
+    price: "$24",
+    description: "Enjoy delicious gluten free chocolate chip cookies in a bake shop-quality snack with Tate's Bake Shop Tiny Gluten Free Chocolate Chip Cookies. So tasty that you won't be able to tell the difference, these gluten free cookies offer our classic, buttery chocolate chip cookie flavor in bite size cookies that are uniquely crispy and deeply delicious.",
+    included: "3 Bags of Tiny Tate's Gluten Free Chocolate Chip Cookie",
+  },
+  {
+    image: SoftBakedVarietyPack,
+    hoverImage: ChocolateChipCookies,
+    productType: "COOKIES",
+    name: "Soft Baked Variety Pack",
+    price: "$24",
+    description: "Introducing our NEW Soft Baked Cookies! cookies have now landed in two indulgent flavors. Whether it’s our chocolate chip or dark chocolate chunk, each morsel is hand selected for its superior quality and melt-in-your-mouth flavor. Enjoy the most indulgent taste experience in every bite.",
+    included: "3 Bags of Soft Baked Chocolate Chip Cookies, 3 Bags of Soft Baked Dark Chocolate Chunk Cookies",
+  },
+  {
+    image: GlutenFreeLemonCookies,
+    hoverImage: ChocolateChipCookies,
+    productType: "COOKIES",
+    name: "Gluten Free Lemon Cookies",
+    price: "$15",
+    description: "Experience a burst of citrus with Tate’s Gluten Free Lemon Cookies! These cookies blend sweet and tangy lemon flavor into every light, crisp bite. They deliver a refreshing and sunny treat that’s perfect for any time of day. Enjoy the gluten free delight!",
+    included: "3 Bags of Gluten Free Lemon Cookies",
+  },
+  {
+    image: TinyPattysSnickerdoodleCookies,
+    hoverImage: ChocolateChipCookies,
+    productType: "COOKIES",
+    name: "Tiny Patty's Snickerdoodle Cookies",
+    price: "$18",
+    description: "Tiny Tate's Snickerdoodle Cookies 3 Packs deliver the same irresistible flavor of our full size Snickerdoodle Cookies, just bite sized! Grab a bag of bite sized, craft-baked bliss, in a convenient resealable pouch. Perfect for snacking!",
+    included: "3 Bags of Tiny Tate's Snickerdoodle Cookies",
+  },
+  {
+    image: ChocolateChipCookieSnackPacks,
+    hoverImage: ChocolateChipCookies,
+    productType: "COOKIES",
+    name: "Chocolate Chip Cookie Snack Packss",
+    price: "$28",
+    description: "Tate’s Chocolate Chip Cookie Snack Packs are the perfect way to enjoy Tate's on-the-go. Each convenient pack contains two of our signature Chocolate Chip cookies. Enjoy the thin, crispy texture and rich chocolatey flavor of Tate’s Bake Shop cookies anytime, anywhere. Snacking has never been so deliciously easy!",
+    included: "16 2 ct Snack Packs",
+  },
+  {
+    image: GlutenFreeOatmealRaisinCookies,
+    hoverImage: GlutenFreeOatmealRaisinCookies2,
+    productType: "COOKIES",
+    name: "Gluten Free Oatmeal Raisin Cookies",
+    price: "$18",
+    description: "Our Gluten Free Oatmeal Raisin Cookies deliver the comforting flavor you love with Tate's signature thin, crispy texture. Made with hearty oats, raisins, and a touch of warming spices. Thoughtfully crafted without gluten, this classic favorite is a cozy, satisfying treat worth savoring any time of day.",
+    included: "3 Bags of Gluten Free Oatmeal Raisin Cookies",
   },
 
 
