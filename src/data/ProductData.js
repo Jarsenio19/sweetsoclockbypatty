@@ -34,6 +34,11 @@ import TinyPattysSnickerdoodleCookies from "../assets/Product/Cookies/TinyPattys
 import ChocolateChipCookieSnackPacks from "../assets/Product/Cookies/ChocolateChipCookieSnackPacks.png";
 import GlutenFreeOatmealRaisinCookies from "../assets/Product/Cookies/GlutenFreeOatmealRaisinCookies.png";
 import GlutenFreeOatmealRaisinCookies2 from "../assets/Product/Cookies/GlutenFreeOatmealRaisinCookies2.png";
+import AssortedCookieVarietyPack from "../assets/Product/Cookies/AssortedCookieVarietyPack.png";
+import CookieGiftCubes from "../assets/Product/Cookies/CookieGiftCubes.png";
+import NewGlutenFreeCookieVarietyPack from "../assets/Product/Cookies/NewGlutenFreeCookieVarietyPack.png";
+import GlutenFreeDoubleChocolateChipCookies from "../assets/Product/Cookies/GlutenFreeDoubleChocolateChipCookies.png";
+import MilkChocolateCookieBark from "../assets/Product/Cookies/MilkChocolateCookieBark.png";
 
 import HolidayCookieGiftBox from "../assets/Product/Gifting/HolidayCookieGiftBox.png";
 import HolidayGiftSet from "../assets/Product/Gifting/HolidayGiftSet.png";
@@ -50,6 +55,17 @@ import BakeryGiftSet from "../assets/Product/Gifting/BakeryGiftSet.png";
 import PattysBakeShopBrewforTwo from "../assets/Product/Gifting/PattysBakeShopBrewforTwo.png";
 
 import PecanPie from "../assets/Product/Bakery/PecanPie.png";
+import BakeryBarGiftBox from "../assets/Product/Bakery/BakeryBarGiftBox.png";
+import PecanSquares from "../assets/Product/Bakery/PecanSquares.png";
+import PumpkinTeaLoaves from "../assets/Product/Bakery/PumpkinTeaLoaves.png";
+import ChocolateChipPie from "../assets/Product/Bakery/ChocolateChipPie.png";
+import SourCreamCoffeeCake from "../assets/Product/Bakery/SourCreamCoffeeCake.png";
+import Brownies from "../assets/Product/Bakery/Brownies.png";
+import Blondies from "../assets/Product/Bakery/Blondies.png";
+import CrumbCake from "../assets/Product/Bakery/CrumbCake.png";
+import ShortbreadCookies from "../assets/Product/Bakery/ShortbreadCookies.png";
+import CoconutMacaroons from "../assets/Product/Bakery/CoconutMacaroons.png";
+import TeaLoaves from "../assets/Product/Bakery/TeaLoaves.png";
 
 // ===============================
 // SHOP FILTER OPTIONS
@@ -220,7 +236,7 @@ export const carouselCardsData = [
   {
     image: HolidayGiftSet,
     hoverImage: ChocolateChipCookies,
-    productType: ["GIFTING", "BAKERY"],
+    productType: ["GIFTING", "BAKERY", "LIMITED EDITION"],
     name: "Holiday Gift Set",
     price: "$80",
     description: ["The coziest season is upon us, and we have the perfect treat assortment for the occasion. ",
@@ -230,7 +246,7 @@ export const carouselCardsData = [
   {
     image: HolidayBasket,
     hoverImage: ChocolateChipCookies,
-    productType: "GIFTING",
+    productType: ["GIFTING", "COOKIES"],
     name: "Holiday Basket",
     price: "$65",
     description: "The easiest wow on their list. Our Holiday Basket pairs the thin, crispy cookies Patty's fans love with an assortment of our bakery treats. It's all nestled in a keepsake wooden crate and ready to gift.",
@@ -488,6 +504,51 @@ export const carouselCardsData = [
     description: "Our Gluten Free Oatmeal Raisin Cookies deliver the comforting flavor you love with Tate's signature thin, crispy texture. Made with hearty oats, raisins, and a touch of warming spices. Thoughtfully crafted without gluten, this classic favorite is a cozy, satisfying treat worth savoring any time of day.",
     included: "3 Bags of Gluten Free Oatmeal Raisin Cookies",
   },
+  {
+    image: AssortedCookieVarietyPack,
+    hoverImage: GlutenFreeOatmealRaisinCookies2,
+    productType: "COOKIES",
+    name: "Assorted Cookie Variety Pack",
+    price: "$18",
+    description: "This Variety Pack of cookies offers a deeply delicious assortment of our uniquely crispy cookies. These include time-honored favorites like our signature chocolate chip cookie, hearty oatmeal raisin, and our lemon cookies for a fresh twist. Perfect for sharing with loved ones or savoring as a solo indulgence.",
+    included: "1 Bag of Chocolate Chip Cookie, 1 Bag of Oatmeal Raisin Cookie, 1 Bag of Lemon Cookie",
+  },
+  {
+    image: CookieGiftCubes,
+    hoverImage: GlutenFreeOatmealRaisinCookies2,
+    productType: "COOKIES",
+    name: "Cookie Gift Cubes",
+    price: "$18",
+    description: "Make every moment special with Tate’s Cookie Gift Cubes which are stacked, affixed together and tied with our Tate's logo ribbon. Filled with our signature thin, crispy Chocolate Chip Cookies, these cute gift boxes are ideal for birthdays, anniversaries, or just because. They’re the perfect way to spread a little happiness and share the delectable taste of Tate’s Bake Shop!",
+    included: "3- 3.5oz boxes of Chocolate Chip Cookies (7 cookies per box)",
+  },
+  {
+    image: NewGlutenFreeCookieVarietyPack,
+    hoverImage: GlutenFreeOatmealRaisinCookies2,
+    productType: ["COOKIES", 'GLUTEN'],
+    name: "New Gluten Free Cookie Variety Pack",
+    price: "$18",
+    description: "Meet our newest gluten free favorites. This variety pack features our classic Chocolate Chip alongside two new flavors - Oatmeal Raisin and Double Chocolate Chip - each baked thin, crispy and full of bold flavor without compromise. Available in 3-pack or 6-pack options.",
+    included: "1 Bag of Gluten Free Chocolate Chip Cookies, 1 Bag of Gluten Free Double Chocolate Chip Cookies, 1 Bag of Gluten Free Oatmeal Raisin Cookies",
+  },
+  {
+    image: GlutenFreeDoubleChocolateChipCookies,
+    hoverImage: GlutenFreeOatmealRaisinCookies2,
+    productType: ["COOKIES", 'GLUTEN'],
+    name: "Gluten Free Double Chocolate Chip Cookies",
+    price: "$18",
+    description: "Double the chocolate, same iconic Tate's crisp. These Gluten Free Double Chocolate Chip Cookies serve up and intensely chocolatey experience. Thin, crispy, and perfectly baked, they prove that gluten free can still be irresistibly indulgent and full of flavor.",
+    included: "3 Bags of Gluten Free Double Chocolate Cookies",
+  },
+  {
+    image: MilkChocolateCookieBark,
+    hoverImage: GlutenFreeOatmealRaisinCookies2,
+    productType: ["COOKIES", 'GLUTEN'],
+    name: "Milk Chocolate Cookie Bark",
+    price: "$18",
+    description: "We’ve taken our signature crispy chocolate chip cookies and covered them in rich milk chocolate with a white chocolate drizzle on top. The result is a delicious, snackable treat. You’re sure to love it!",
+    included: "3 Bags of Milk Chocolate with White Chocolate Cookie Bark",
+  },
 
 
   // ===============================
@@ -497,12 +558,112 @@ export const carouselCardsData = [
   {
     image: PecanPie,
     hoverImage: ChocolateChipCookies,
-    productType: "BAKERY",
+    productType: ["BAKERY", "LIMITED EDITION"],
     name: "Pecan Pie",
     price: "$32",
     description: "Just like Mom used to make, our mouthwatering Tate's pecan pie will have everyone coming back for a second slice! Our buttery crust is filled with a decadent caramel filling, then topped with crunchy, fresh pecans. Best served warm, this handcrafted treat is great with a scoop of vanilla ice cream or a large dollop of whipped cream on top.",
     included: "One 9 Pecan Pie that with approximately 8 servings",
   },
+  {
+    image: BakeryBarGiftBox,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Bakery Bar Gift Box",
+    price: "$27",
+    description: "Discover a world of sweetness with our Dessert Bar Gift Box - Assorted. Featuring buttery crumb cakes, indulgent chocolate brownies, and moist blondies with chocolate chips and walnuts, it's the ultimate assortment for any occasion!",
+    included: "3 Brownies, 3 Blondies",
+  },
+  {
+    image: PecanSquares,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Pecan Squares",
+    price: "$27",
+    description: "Rich, buttery, and beautifully indulgent, our limited-edition Pecan Squares are the perfect taste of the season. Each bar layers a crisp, golden crust with a luscious filling of toasted pecans, brown sugar, and a touch of vanilla for that irresistible homemade flavor.",
+    included: "Pecan Squares",
+  },
+  {
+    image: PumpkinTeaLoaves,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Pumpkin Tea Loaves",
+    price: "$24",
+    description: "Fall is calling. Our limited-edition Pumpkin Tea Loaf is seasonal teat made for cozy mornings, afternoon coffee breaks, and everything in between. Delicately spiced with rich pumpkin flavor in every bite.",
+    included: "Two 12oz tea loaves.",
+  },
+  {
+    image: ChocolateChipPie,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Chocolate Chip Pie",
+    price: "$32",
+    description: "Dive into a slice of pure heaven with Tate's Chocolate Chip Pie! Each bite explodes with deep, rich chocolate chips and a dash of walnuts nestled in a melt-in-your-mouth, buttery crust. This isn't your average chocolate chip pie – it's a symphony of textures and flavors, baked to rich perfection. Celebrate a special occasion or simply treat yourself – Tate's Chocolate Chip Pie is guaranteed to melt your worries away with every decadent bite!",
+    included: "One 9 Chocolate Chip Pie that with approximately 8 servings.",
+  },
+  {
+    image: SourCreamCoffeeCake,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Sour Cream Coffee Cake",
+    price: "$32",
+    description: "Craving something cozy to pair with your morning coffee or afternoon tea? Look no further than Tate's Sour Cream Coffee Cake. This tender, buttery cake is swirled with tangy sour cream and topped with a cinnamon-sugar crunch and toasted pecans for just the right touch of sweet and spice.",
+    included: "1 Sour Cream Coffee Cake",
+  },
+  {
+    image: Brownies,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Brownies",
+    price: "$27",
+    description: "Treat yourself to Tate’s rich classic brownies, where every bite is bursting with decadence. Baked with simple, real ingredients, these brownies are perfect whether warmed and paired with ice cream or enjoyed on their own. Indulge in a sweet moment of bliss anytime with these irresistible brownies!",
+    included: "6 Brownies",
+  },
+  {
+    image: Blondies,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Blondies",
+    price: "$27",
+    description: "Indulge in the sweet perfection of Tate’s Chocolate Chip Blondies! Baked to a chewy, caramelized finish, each square is brimming with rich chocolate chips and crunchy walnuts. With a rich aroma and a symphony of textures, Tate’s Blondies are the ultimate treat for any dessert lover!",
+    included: "6 Blondies",
+  },
+  {
+    image: CrumbCake,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Crumb Cake",
+    price: "$27",
+    description: "Get ready to crumble with Tate's Crumb Cake – a heavenly blend of buttery, crumbly goodness! Made with pure AA butter, a hint of sour cream, and finished with our special cinnamon-y crumb topping, each bite is a delightful explosion of flavor. Whether you're starting your day with a sweet treat or indulging in an afternoon snack, Tate's Crumb Cake is sure to delight your taste buds with every mouthwatering moment!",
+    included: "6 Crumb Cakes",
+  },
+  {
+    image: ShortbreadCookies,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Shortbread Cookies",
+    price: "$27",
+    description: "Enjoy the timeless taste of Tate's Shortbread Cookies. Perfectly craft-baked, these cookies offer a delicate crumble and rich buttery flavor, making them a delightful treat for any time of day!",
+    included: "3 Bags of 4 to 6 Shortbread Cookies",
+  },
+  {
+    image: CoconutMacaroons,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Coconut Macaroons",
+    price: "$27",
+    description: "When you crave a tropical escape, reach for Tate's Coconut Macaroons—because who can resist a taste of paradise? Indulge in these bite-sized delights packed with the exotic flavor of shredded coconut. Perfect for satisfying your sweet tooth or adding a tropical flair to any occasion.",
+    included: "3 Bags of 12 to 14 Coconut Macaroons",
+  },
+  {
+    image: TeaLoaves,
+    hoverImage: ChocolateChipCookies,
+    productType: "BAKERY",
+    name: "Tea Loaves",
+    price: "$24",
+    description: "Have your cake and sip your tea too with a duo of tantalizing tea loaves. Savor the tangy citrus burst of our Lemon Tea Loaf, the rich, moist decadence of our Chocolate Tea Loaf, and the timeless comfort of our classic Pound Cake. Whether you're hosting a tea party or treating yourself to a moment of indulgence, Tate's Tea Loaves are sure to elevate your tea time experience to new heights!",
+    included: "1 Pound Cake Tea Loaf, 1 Chocolate Tea Loaf",
+  },
+
 
 
 
