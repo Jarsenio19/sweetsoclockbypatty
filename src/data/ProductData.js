@@ -67,6 +67,32 @@ import ShortbreadCookies from "../assets/Product/Bakery/ShortbreadCookies.png";
 import CoconutMacaroons from "../assets/Product/Bakery/CoconutMacaroons.png";
 import TeaLoaves from "../assets/Product/Bakery/TeaLoaves.png";
 
+
+import CookiesforSantaPlate from "../assets/Product/Merch/CookiesforSantaPlate.png";
+import CookiesforSantaPlate2 from "../assets/Product/Merch/CookiesforSantaPlate2.png";
+import PattysSocks from "../assets/Product/Merch/PattysSocks.png";
+import PattysSocks2 from "../assets/Product/Merch/PattysSocks2.png";
+import PattysOrnament from "../assets/Product/Merch/PattysOrnament.png";
+import PattysOrnament2 from "../assets/Product/Merch/PattysOrnament2.png";
+import PattysCookieBagOrnament from "../assets/Product/Merch/PattysCookieBagOrnament.png";
+import PattysCookieBagOrnament2 from "../assets/Product/Merch/PattysCookieBagOrnament2.png";
+import PattysBabyOnesie from "../assets/Product/Merch/PattysBabyOnesie.png";
+import PattysBabyOnesie2 from "../assets/Product/Merch/PattysBabyOnesie2.png";
+import PattysAestheticHat from "../assets/Product/Merch/PattysAestheticHat.png";
+import PattysBakeShopCoffeeMug from "../assets/Product/Merch/PattysBakeShopCoffeeMug.png";
+import PattysBakeShopCoffeeMug2 from "../assets/Product/Merch/PattysBakeShopCoffeeMug2.png";
+import CreamClassicCrewneck from "../assets/Product/Merch/CreamClassicCrewneck.png";
+import Scrunchies from "../assets/Product/Merch/Scrunchies.png";
+import LargeMarketTote from "../assets/Product/Merch/LargeMarketTote.png";
+import CeramicCookieJar from "../assets/Product/Merch/CeramicCookieJar.png";
+import GlassCookieJar from "../assets/Product/Merch/GlassCookieJar.png";
+import CookieBeanie from "../assets/Product/Merch/CookieBeanie.png";
+import JayjayxPattysAesteticHat from "../assets/Product/Merch/JayjayxPattysAesteticHat.png";
+import PattysTShirtDesignedbyJayjayPogi from "../assets/Product/Merch/PattysTShirtDesignedbyJayjayPogi.png";
+import CookieCrewneckSweatshirt from "../assets/Product/Merch/CookieCrewneckSweatshirt.png";
+import JayjayxPattysAesteticHat2 from "../assets/Product/Merch/JayjayxPattysAesteticHat2.png";
+
+
 // ===============================
 // SHOP FILTER OPTIONS
 // ===============================
@@ -102,18 +128,165 @@ export const basketOptions = [
 // SHOP PRODUCTS
 // ===============================
 
-
-
-// ===============================
-// COOKIES
-// ===============================
-
-
 export const carouselCardsData = [
+
+  // ===============================
+  // GIFTING
+  // ===============================
+
+
+  {
+    image: CookiesforSantaPlate,
+    hoverImage: CookiesforSantaPlate2,
+    productType: "MERCH",
+    name: "Cookies for Santa Plate",
+    price: "$30",
+    description: "The perfect vessel for leaving treats out for the big guy, a great hosting gift and what all cookie lovers hope to see under the tree.",
+    included: "1 Cookies for Santa Plate",
+  },
+  {
+    image: PattysSocks,
+    hoverImage: PattysSocks2,
+    productType: "MERCH",
+    name: "Patty's Socks",
+    price: "$14",
+    description: "A little comfort goes a long way! These Tate's cookie socks are made for cozy mornings, chilly afternoons, and everything in between. One size fits all!",
+    included: "Pair of Patty's Socks",
+  },
+  {
+    image: PattysOrnament,
+    hoverImage: PattysOrnament2,
+    productType: "MERCH",
+    name: "Patty's Ornament",
+    price: "$30",
+    description: "‘tis the season—Tate’s style! We gave our Southampton Bake Shop a festive makeover just in time for the holidays. Whether you’re gifting it to the cookie lover in your life or hanging it on your own tree, you’ll be paying homage to the place where it all began.",
+    included: "1 Patty's Ornament",
+  },
+  {
+    image: PattysCookieBagOrnament,
+    hoverImage: PattysCookieBagOrnament2,
+    productType: "MERCH",
+    name: "Patty's Cookie Bag Ornament",
+    price: "$20",
+    description: "Know someone who loves our cookies? Look no further for the perfect gift. Our Cookie Bag Ornament is a mini replica of the holiday bags of our iconic crispy cookies. Hang it on the tree, grab a bag from your pantry and enjoy the view.",
+    included: "1 Patty's  Cookie Bag Ornament",
+  },
+  {
+    image: PattysBabyOnesie,
+    hoverImage: PattysBabyOnesie2,
+    productType: "MERCH",
+    name: "Patty's Baby Onesie",
+    price: "$20",
+    description: "The newest member of the cookie-lover-crew deserves a sweet outfit to match.",
+    included: "Available in three sizes so little ones can wear their cookie love loud and proud for many months to come. ",
+  },
+  {
+    image: PattysAestheticHat,
+    productType: "MERCH",
+    name: "Patty's Aesthetic Hat",
+    price: "$30",
+    description: "GF? NP. Say hello to our Aesthetic Hat, a play on words celebrating both our GF cookies and our GF community.",
+    included: "The perfect hat for beach days, grocery runs and snacking on your favorite GF cookie.",
+  },
+  {
+    image: PattysBakeShopCoffeeMug,
+    hoverImage: PattysBakeShopCoffeeMug2,
+    productType: "MERCH",
+    name: "Patty's Bake Shop Coffee Mug",
+    price: "$8",
+    description: "It's the perfect compliment to any of Tate's craft baked treats- give your morning brew or your afternoon coffee break a taste of the Hamptons when you serve it in a Tate's Bake Shop ceramic coffee mug. This mug make an ideal gift and it's a fun and functional Tate's keepsake!",
+    included: "1 Patty's Aesthetic mug",
+  },
+  {
+    image: CreamClassicCrewneck,
+    productType: "MERCH",
+    name: "Cream Classic Crewneck",
+    price: "$50",
+    description: "Wrap yourself in Southampton-inspired comfort with our Tate's Classic Crewneck Sweatshirt. Crafted for cozy days and cool evenings, this relaxed-fit sweatshirt is the perfect blend of laid-back style and warmth. Whether you're strolling the shoreline, lounging at home or snacking on your favorite bag of Tate's cookies, it's the ultimate companion for effortless comfort.",
+    included: "1 Cream Classic Crewneck",
+  },
+  {
+    image: Scrunchies,
+    productType: "MERCH",
+    name: "Scrunchies",
+    price: "$7",
+    description: "Tate's Scrunchie. Need we say more? The perfect accessory to any activity, but we highly recommend packing it beach days (along with a bag or two of our signature crispy cookies, of course).",
+    included: "1 Scrunchies",
+  },
+  {
+    image: LargeMarketTote,
+    productType: "MERCH",
+    name: "Large Market Tote",
+    price: "$45",
+    description: "Your newest closet staple has arrived: the Tate's Large Market Tote Bag. Durable, roomy and ready for anything from farmers' market hauls to beach-day essentials (with plenty of room for cookies, too). With sturdy leather handles and an embroidered Tate's green logo, this tote will be your go-to bag for wherever the day takes you.",
+    included: "1 Large Market Tote",
+  },
+  {
+    image: CeramicCookieJar,
+    productType: "MERCH",
+    name: "Ceramic Cookie Jar",
+    price: "$35",
+    description: "Our classic white ceramic cookie jar is designed to keep your favorite Tate's cookies fresh, crisp, and ready to enjoy. Timeless and functional, it's a beautiful addition to any kitchen counter.",
+    included: "1 Ceramic Cookie Jar",
+  },
+  {
+    image: GlassCookieJar,
+    productType: "MERCH",
+    name: "Glass Cookie Jar",
+    price: "$25",
+    description: "Keep your treats fresh and stylish! Our elegant glass cookie jar adds a touch of sophistication to your pantry while keeping your favorites close at hand. Order it empty or fill it up! Choose with cookies to explore a variety of Tate's scrumptious flavors, the perfect complement to your new jar. Every bite combines style and sweetness. Tate's Bake Shop Glass Cookie Jar - where sophistication meets deliciousness!",
+    included: "1 Glass Cookie Jar",
+  },
+  {
+    image: CookieBeanie,
+    productType: "MERCH",
+    name: "Cookie Beanie",
+    price: "$20",
+    description: "No matter the weather, it’s always cookie season. Cozy up with our new Cookie Beanie, offered in our signature color embroidered with our signature cookies. The perfect gift for the dessert lover in your life.",
+    included: "1 Cookie Beanie",
+  },
+  {
+    image: JayjayxPattysAesteticHat,
+    productType: "MERCH",
+    name: "Jayjay x Patty's Aestetic Hat",
+    price: "$40",
+    description: "Home chef and creator Tess Sinatro (or as you probably know her online, Lamb_Chop97) and Tate’s Bake Shop have teamed up to bring you the It’s All Butter, Baby Hat. A nod to one of Tess’s signature phrases “it’s all gravy, baby,” with a signature Tate’s Bake Shop twist. Both Tess and Tate’s are strong believers in using premium, whole ingredients and butter is certainly no exception. Available for a limited time online.",
+    included: "1 Jayjay x Patty's Aestetic Hat",
+  },
+  {
+    image: PattysTShirtDesignedbyJayjayPogi,
+    productType: "MERCH",
+    name: "Patty’s T-Shirt Designed by Jayjay Pogi",
+    price: "$30",
+    description: "We love our hometown of Southampton, NY...and so does artist and illustrator, Deanna First. So, it only felt right that we team up to create these exclusive Patty's T-shirts, featuring our original bake shop illustrated in jayjay’s signature style- so you can wear a little piece of the Hamptons wherever you go..",
+    included: "1 Patty’s T-Shirt Designed by Jayjay Pogi",
+  },
+  {
+    image: CookieCrewneckSweatshirt,
+    productType: "MERCH",
+    name: "Cookie Crewneck Sweatshirt",
+    price: "$50",
+    description: "Bring a taste of Tate's wherever you go with our Embroidered Cookie Crewneck Sweatshirt in green. This sweatshirt is the ultimate comfy companion for a night on the couch or a day out with friends.",
+    included: "1 Cookie Crewneck Sweatshirt",
+  },
+  {
+    image: JayjayxPattysAesteticHat2,
+    productType: "MERCH",
+    name: "Jayjay x Patty's Aestetic Hat 2",
+    price: "$25",
+    description: "Rep your cookie love with pride in our new Embroidered Cookie Baseball denim hat. Comfy, cool and perfect for year-round adventures.",
+    included: "1 Jayjay x Patty's Aestetic Hat 2",
+  },
+
+  // ===============================
+  // COOKIES
+  // ===============================
+
+
   {
     image: WeddingFavors,
     hoverImage: ChocolateChipCookies,
-    productType: "COOKIES",
+    productType: ["COOKIES", "PARTY-FAVORS"],
     name: "Wedding Favors",
     price: "$45",
     description: "Add a delicious touch to your wedding with Patty's Bake Shop Chocolate Chip Cookie Wedding Favors. Each favor features one tray of our thin, crispy cookies packed with rich chocolate flavor. Wrapped with gratitude, these favors are a sweet way to thank your guests for celebrating with you during your sweet day!",
@@ -227,7 +400,7 @@ export const carouselCardsData = [
   {
     image: HolidayCookieGiftBox,
     hoverImage: ChocolateChipCookies,
-    productType: ["GIFTING", "BAKERY"],
+    productType: ["GIFTING", "BAKERY", "LIMITED-EDITION"],
     name: "Holiday Cookie Gift Box",
     price: "$14",
     description: "Spread some holiday cheer with a box of Patty's favorites. Our Holiday Cookie Gift Box pairs our best-selling Chocolate Chip with seasonal favorites, all thin, crispy, and packed in a festive keepsake box. It's perfect for gifting, sharing, or savoring yourself.",
@@ -236,7 +409,7 @@ export const carouselCardsData = [
   {
     image: HolidayGiftSet,
     hoverImage: ChocolateChipCookies,
-    productType: ["GIFTING", "BAKERY", "LIMITED EDITION"],
+    productType: ["GIFTING", "BAKERY", "LIMITED-EDITION"],
     name: "Holiday Gift Set",
     price: "$80",
     description: ["The coziest season is upon us, and we have the perfect treat assortment for the occasion. ",
@@ -246,7 +419,7 @@ export const carouselCardsData = [
   {
     image: HolidayBasket,
     hoverImage: ChocolateChipCookies,
-    productType: ["GIFTING", "COOKIES"],
+    productType: ["GIFTING", "COOKIES", "LIMITED-EDITION"],
     name: "Holiday Basket",
     price: "$65",
     description: "The easiest wow on their list. Our Holiday Basket pairs the thin, crispy cookies Patty's fans love with an assortment of our bakery treats. It's all nestled in a keepsake wooden crate and ready to gift.",
@@ -264,7 +437,7 @@ export const carouselCardsData = [
   {
     image: PartyFavors,
     hoverImage: ChocolateChipCookies,
-    productType: "GIFTING",
+    productType: ["GIFTING", "PARTY-FAVORS"],
     name: "Party Favors",
     price: "$45",
     description: "Make every occasion a little sweeter with Patty's Chocolate Chip Party Favors. Each box features our iconic thin, crispy chocolate chip cookies, bursting with rich flavor. Perfect for any event, these treats are sure to impress your guests and elevate your celebration.",
@@ -516,7 +689,7 @@ export const carouselCardsData = [
   {
     image: CookieGiftCubes,
     hoverImage: GlutenFreeOatmealRaisinCookies2,
-    productType: "COOKIES",
+    productType: ["COOKIES", "PARTY-FAVORS"],
     name: "Cookie Gift Cubes",
     price: "$18",
     description: "Make every moment special with Tate’s Cookie Gift Cubes which are stacked, affixed together and tied with our Tate's logo ribbon. Filled with our signature thin, crispy Chocolate Chip Cookies, these cute gift boxes are ideal for birthdays, anniversaries, or just because. They’re the perfect way to spread a little happiness and share the delectable taste of Tate’s Bake Shop!",
@@ -558,7 +731,7 @@ export const carouselCardsData = [
   {
     image: PecanPie,
     hoverImage: ChocolateChipCookies,
-    productType: ["BAKERY", "LIMITED EDITION"],
+    productType: ["BAKERY", "LIMITED-EDITION"],
     name: "Pecan Pie",
     price: "$32",
     description: "Just like Mom used to make, our mouthwatering Tate's pecan pie will have everyone coming back for a second slice! Our buttery crust is filled with a decadent caramel filling, then topped with crunchy, fresh pecans. Best served warm, this handcrafted treat is great with a scoop of vanilla ice cream or a large dollop of whipped cream on top.",
@@ -576,7 +749,7 @@ export const carouselCardsData = [
   {
     image: PecanSquares,
     hoverImage: ChocolateChipCookies,
-    productType: "BAKERY",
+    productType: ["BAKERY", "LIMITED-EDITION"],
     name: "Pecan Squares",
     price: "$27",
     description: "Rich, buttery, and beautifully indulgent, our limited-edition Pecan Squares are the perfect taste of the season. Each bar layers a crisp, golden crust with a luscious filling of toasted pecans, brown sugar, and a touch of vanilla for that irresistible homemade flavor.",
@@ -585,7 +758,7 @@ export const carouselCardsData = [
   {
     image: PumpkinTeaLoaves,
     hoverImage: ChocolateChipCookies,
-    productType: "BAKERY",
+    productType: ["BAKERY", "LIMITED-EDITION"],
     name: "Pumpkin Tea Loaves",
     price: "$24",
     description: "Fall is calling. Our limited-edition Pumpkin Tea Loaf is seasonal teat made for cozy mornings, afternoon coffee breaks, and everything in between. Delicately spiced with rich pumpkin flavor in every bite.",

@@ -65,7 +65,7 @@ const ProductCard = ({
         <div className="product-bottom">
 
           <div className="product-type">
-            <span className="fs-100">SIZE</span>
+            <span className="fs-100">PRODUCT TYPE</span>
             <h4 className="fw-regular">{productType}</h4>
           </div>
 

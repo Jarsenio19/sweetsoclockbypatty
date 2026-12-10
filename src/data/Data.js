@@ -106,7 +106,7 @@ export const dropdownData = {
         links: [
           { label: "Baskets", category: "gifting" },
           { label: "Gift Sets", category: "gifting" },
-          { label: "Party Favors", category: "gifting" },
+          { label: "Party Favors", category: "Party-Favors" },
           { label: "Corporate Gifting", category: "gifting" },
           { label: "Events", category: "gifting" },
           { label: "Shop All Gifts", category: "gifting" },
