@@ -62,6 +62,11 @@ const Navigation = () => {
 
   // HANDLE DROPDOWN LINK NAVIGATION
   const handleDropdownNavigation = (link) => {
+    if (link.path) {
+      navigate(link.path);
+      closeDropdown();
+      return;
+    }
 
     const category = link.category;
 
@@ -91,7 +96,7 @@ const Navigation = () => {
               className="nav-item"
               key={item.key}
               onMouseEnter={() => {
-                if (!item.path) {
+                if (dropdownData[item.key]) {
                   setActiveDropdown(item.key);
                 }
               }}
@@ -112,7 +117,7 @@ const Navigation = () => {
 
               {/* DROPDOWN */}
 
-              {!item.path && (
+              {dropdownData[item.key] && (
                 <div
                   id={`dropdown-${item.key}`}
                   className={`nav-dropdown ${isActive ? "show" : ""}`}

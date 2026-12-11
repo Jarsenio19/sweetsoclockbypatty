@@ -1,0 +1,280 @@
+/* ================================
+   WHITE GLOVE SECTION
+================================ */
+
+.white-glove-section {
+  width: 100%;
+  padding: 2rem 1rem;
+}
+
+/* HEADER */
+
+.white-glove-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.white-glove-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-primary-heading);
+  font-weight: var(--fw-semi-bold);
+  color: var(--clr-primary-400);
+  margin: 0 0 1rem;
+}
+
+.white-glove-subtitle {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  color: var(--clr-accent-100);
+  margin: 0;
+}
+
+/* ================================
+   FORM CONTAINER
+================================ */
+
+.white-glove-form {
+  width: min(100%, 1000px);
+  margin-inline: auto;
+  padding: 2rem;
+
+  border: 1px solid var(--clr-primary-400);
+  background-color: transparent;
+}
+
+/* ================================
+   FORM GROUPS
+================================ */
+
+.white-glove-group {
+  margin-bottom: 2.2rem;
+}
+
+.white-glove-group-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  font-family: var(--ff-primary);
+  font-size: var(--fs-600);
+  font-weight: var(--fw-semi-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+
+  color: var(--clr-primary-400);
+
+  margin: 0 0 1rem;
+}
+
+/* Horizontal line after section headings */
+
+.white-glove-group:not(:first-child) .white-glove-group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--clr-primary-400);
+}
+
+/* ================================
+   FORM GRID
+================================ */
+
+.white-glove-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.3rem 1rem;
+}
+
+/* ================================
+   FORM FIELDS
+================================ */
+
+.white-glove-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.white-glove-field--full {
+  grid-column: 1 / -1;
+}
+
+.white-glove-field label {
+  font-family: var(--ff-primary);
+  font-size: var(--fs-300);
+  font-weight: var(--fw-semi-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  color: var(--clr-accent-100);
+
+  margin-bottom: 0.5rem;
+}
+
+.white-glove-field label span,
+.white-glove-required-note span {
+  color: var(--clr-primary-400);
+}
+
+/* INPUTS */
+
+.white-glove-field input,
+.white-glove-field textarea {
+  width: 100%;
+
+  border: 1px solid var(--clr-primary-400);
+  border-radius: 0;
+
+  background-color: color-mix(in srgb,
+      var(--clr-neutral-100) 70%,
+      white);
+
+  color: var(--clr-accent-100);
+
+  font-family: var(--ff-body);
+  font-size: var(--fs-500);
+
+  padding: 0.65rem 0.75rem;
+
+  outline: none;
+  transition: border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.white-glove-field input {
+  min-height: 2.8rem;
+}
+
+.white-glove-field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+/* INPUT FOCUS */
+
+.white-glove-field input:focus,
+.white-glove-field textarea:focus {
+  border-color: var(--clr-primary-400);
+  box-shadow: 0 0 0 2px color-mix(in srgb,
+      var(--clr-primary-400) 20%,
+      transparent);
+}
+
+/* PLACEHOLDER */
+
+.white-glove-field input::placeholder,
+.white-glove-field textarea::placeholder {
+  color: var(--clr-accent-100);
+  opacity: 0.6;
+}
+
+/* DATE HELPER TEXT */
+
+.white-glove-hint {
+  font-family: var(--ff-body);
+  font-size: var(--fs-300);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+
+  color: var(--clr-accent-100);
+  opacity: 0.75;
+
+  margin-top: 0.8rem;
+}
+
+/* DATE VALIDATION ERROR */
+
+.white-glove-error {
+  font-size: var(--fs-300);
+  color: var(--clr-primary-400);
+  margin: 0.5rem 0 0;
+}
+
+/* ================================
+   REQUIRED NOTE
+================================ */
+
+.white-glove-required-note {
+  font-family: var(--ff-body);
+  font-size: var(--fs-300);
+  color: var(--clr-accent-100);
+  margin: 0 0 2rem;
+}
+
+.white-glove-required-note span {
+  font-weight: var(--fw-bold);
+}
+
+/* ================================
+   SUBMIT BUTTON
+================================ */
+
+.white-glove-submit {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* ================================
+   TABLET
+================================ */
+
+@media (max-width: 768px) {
+  .white-glove-section {
+    padding: 2rem 1rem;
+  }
+
+  .white-glove-form {
+    padding: 1.5rem;
+  }
+
+  .white-glove-title {
+    font-size: var(--fs-800);
+  }
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+  .white-glove-section {
+    padding: 1.5rem 1rem;
+  }
+
+  .white-glove-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .white-glove-form {
+    padding: 1.2rem 1rem;
+  }
+
+  .white-glove-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .white-glove-field--full {
+    grid-column: auto;
+  }
+
+  .white-glove-group {
+    margin-bottom: 2rem;
+  }
+
+  .white-glove-group-title {
+    font-size: var(--fs-500);
+  }
+
+  .white-glove-title {
+    font-size: var(--fs-800);
+  }
+
+  .white-glove-subtitle {
+    font-size: var(--fs-500);
+  }
+
+  .white-glove-submit {
+    width: 100%;
+  }
+}

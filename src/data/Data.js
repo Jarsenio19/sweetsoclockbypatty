@@ -107,7 +107,7 @@ export const dropdownData = {
           { label: "Baskets", category: "gifting" },
           { label: "Gift Sets", category: "gifting" },
           { label: "Party Favors", category: "Party-Favors" },
-          { label: "Corporate Gifting", category: "gifting" },
+          { label: "Corporate Gifting", path: "/our-corporate-gifting" },
           { label: "Events", category: "gifting" },
           { label: "Shop All Gifts", category: "gifting" },
         ],
@@ -151,12 +151,12 @@ export const dropdownData = {
 // ===============================
 
 export const navItems = [
-  { label: "Shop", key: "shop" },
+  { label: "Shop", key: "shop", path: "/shop" },
   { label: "Cookies", key: "cookies" },
   { label: "Bakery", key: "bakery" },
   { label: "Gifting", key: "gifting" },
   { label: "Our Story", key: "story", path: "/our-story" },
-  { label: "Corporate Gifting", key: "corporate" },
+  { label: "Corporate Gifting", key: "corporate", path: "/our-corporate-gifting" },
 ];
 
 
@@ -267,5 +267,51 @@ export const storySectionData = [
       "Whether it's a celebration, a thoughtful gift, or an everyday treat, we create delicious moments that bring people closer together.",
     image: StoryImage4,
     imageAlt: "Sweet treats for sharing",
+  },
+];
+
+
+
+
+
+
+
+export const corporateGiftingData = [
+  {
+    id: "multi-recipient",
+    type: "standard",
+    title: "Multi-Recipient",
+    image: StoryImage1,
+    imageAlt: "Freshly baked cookies",
+    description:
+      "Thank clients, celebrate your team, and make every recipient feel appreciated. Choose a gift, add a note, upload your list, and pick a delivery date. We'll handle the rest.",
+    buttonText: "Shop Now",
+    path: "/ship-multiple-addresses",
+  },
+  {
+    id: "bulk-orders",
+    type: "standard",
+    title: "Bulk Orders",
+    image: StoryImage2,
+    imageAlt: "Cookie gift collection",
+    description:
+      "Weddings, showers, conferences, birthdays: if there's a crowd, there should be cookies. Order in bulk for favors, welcome bags, and dessert tables, delivered in time for the big day.",
+    buttonText: "Shop Now",
+    path: "/shop?category=gifting",
+  },
+  {
+    id: "e-gifting",
+    type: "text",
+    title: "No address? No problem.",
+    description:
+      "Skip the address hunt and send something sweet straight to their inbox. Our e-gifting makes holiday gifting easy. Select your gift, enter their email and you're good to go!",
+    buttonText: "Find Cookies",
+    path: "/e-gift",
+  },
+  {
+    id: "gift-image",
+    type: "image",
+    image: StoryImage3,
+    imageAlt: "Tate's Bake Shop gift packaging",
   },
 ];
