@@ -1,23 +1,28 @@
-import React from 'react'
-import Header from '../components/Header/Header'
-import Hero from '../components/Hero/Hero'
-import CorporateGiftingSection from '../components/CorporateGiftingSection/CorporateGiftingSection'
-import Footer from '../components/Footer/Footer'
-import WhiteGloveForm from '../components/CorporateGiftingSection/WhiteGloveForm'
-import NewsLetterSection from '../components/NewsLetterSection/NewsLetterSection'
+
+import Header from "../components/Header/Header";
+import Hero from "../components/Hero/Hero";
+import CorporateGiftingSection from "../components/CorporateGiftingSection/CorporateGiftingSection";
+import WhiteGloveForm from "../components/CorporateGiftingSection/WhiteGloveForm";
+import NewsLetterSection from "../components/NewsLetterSection/NewsLetterSection";
+import Footer from "../components/Footer/Footer";
+
+import { CorporateData } from "../data/Data";
 
 const CorporateGifting = () => {
   return (
     <>
       <Header />
-      <Hero />
-      <CorporateGiftingSection />
-      <WhiteGloveForm />
-      <NewsLetterSection />
+
+      <main>
+        <Hero data={CorporateData} />
+        <CorporateGiftingSection />
+        <WhiteGloveForm />
+        <NewsLetterSection />
+      </main>
+
       <Footer />
-
     </>
-  )
-}
+  );
+};
 
-export default CorporateGifting
+export default CorporateGifting;

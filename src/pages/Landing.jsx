@@ -14,14 +14,18 @@ const Landing = () => {
   return (
     <>
       <Header />
-      <Hero />
-      <CollectionCards />
-      <CarouselCards />
-      <Video />
-      <Engagement />
-      <GiftInsparation />
-      <Testimonial />
-      <NewsLetterSection />
+
+      <main>
+        <Hero navigateTo="/shop" />
+        <CollectionCards />
+        <CarouselCards />
+        <Video />
+        <Engagement />
+        <GiftInsparation />
+        <Testimonial />
+        <NewsLetterSection />
+      </main>
+
       <Footer />
     </>
   )

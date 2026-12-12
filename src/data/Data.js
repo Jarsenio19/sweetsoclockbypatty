@@ -26,12 +26,14 @@ export const bannerData = [
 // HERO
 // ===============================
 
-import HeroImage from "../assets/Cookies.png";
+
+import CookiesHero from "../assets/Hero/Cookies.png";
+import CorporateGiftingHero from "../assets/Hero/CorporateGiftingHero.png";
 
 export const heroData = [
   {
     id: "hero-1",
-    image: HeroImage,
+    image: CookiesHero,
     alt: "Cookies",
     subtitle: "LIMITED-EDITION",
     title: "OG Cookies Chip, Last Call",
@@ -40,6 +42,20 @@ export const heroData = [
     buttonText: "Shop Now",
   },
 ];
+
+export const CorporateData = [
+  {
+    id: "corporate-hero",
+    image: CorporateGiftingHero,
+    alt: "Corporate gifting",
+    subtitle: "CORPORATE GIFTING",
+    title: "Group Gifting, Simplified.",
+    description:
+      "Great gifts should be memorable, delicious, and preferably involve cookies. Let people know you're thinking of them with a gift from Tate's.",
+    buttonText: "Download Catalog",
+  },
+];
+
 
 // ===============================
 // CARDS
@@ -226,46 +242,58 @@ export const checkoutData = {
 // OUR STORY SECTIONS
 // ===============================
 
-import StoryImage1 from "../assets/Cookies.png";
-import StoryImage2 from "../assets/Card/Design1.png";
-import StoryImage3 from "../assets/Card/Design2.png";
-import StoryImage4 from "../assets/Card/Design3.png";
+import OurStory from "../assets/OurStory/OurStory.png";
+import TheWay from "../assets/OurStory/TheWay.png";
+import RealIngredients from "../assets/OurStory/RealIngredients.png";
+import CraftBaked from "../assets/OurStory/CraftBaked.png";
+import VisitPattys from "../assets/OurStory/VisitPattys.png";
+
+
+
+export const ourStoryData = [
+  {
+    id: "our-story-hero",
+    image: OurStory,
+    subtitle: "Where it all began",
+    alt: "Our story",
+    title: "Patty's Bake Shop",
+    description:
+      "Patty's Bake Shop is our beloved bakery located in Dasmarinas, Cavite that has a rich history and delicious treats. Voted Best Bakery in the Hamptons many times, it honors founder Patrese's legacy with a commitment to quality ingredients and exceptional baked goods.",
+  },
+];
+
 
 export const storySectionData = [
   {
-    id: "story-1",
     subtitle: "WHAT SETS US APART",
     title: "The Bake Shop Way",
     description:
       "What makes our treats so deeply delicious? It's our commitment to uncompromising quality and bake-craft. We believe in nourishing the soul and delighting the world with exceptional taste experiences.",
-    image: StoryImage1,
+    image: TheWay,
     imageAlt: "Freshly baked cookies",
   },
   {
-    id: "story-2",
     subtitle: "OUR PASSION",
     title: "Baked With Love",
     description:
       "Every treat is made with passion, dedication, and attention to detail. We believe that the best moments are made sweeter with something delicious to share.",
-    image: StoryImage2,
+    image: RealIngredients,
     imageAlt: "Our bakery creations",
   },
   {
-    id: "story-3",
     subtitle: "OUR PROMISE",
     title: "Quality In Every Bite",
     description:
       "From selecting ingredients to perfecting every recipe, quality is at the heart of everything we do. Every bite is an experience worth remembering.",
-    image: StoryImage3,
+    image: CraftBaked,
     imageAlt: "Our premium baked products",
   },
   {
-    id: "story-4",
     subtitle: "MADE TO BE SHARED",
     title: "Sweet Moments Together",
     description:
       "Whether it's a celebration, a thoughtful gift, or an everyday treat, we create delicious moments that bring people closer together.",
-    image: StoryImage4,
+    image: VisitPattys,
     imageAlt: "Sweet treats for sharing",
   },
 ];
@@ -273,15 +301,22 @@ export const storySectionData = [
 
 
 
+// ===============================
+// CORPORATE GIFTING
+// ===============================
 
 
+import MultiRecipient from "../assets/Corporate/MultiRecipient.png";
+import BulkOrders from "../assets/Corporate/BulkOrders.png";
+import NoAddress from "../assets/Corporate/NoAddress.png";
 
-export const corporateGiftingData = [
+
+export const CorporateGiftingData = [
   {
     id: "multi-recipient",
     type: "standard",
     title: "Multi-Recipient",
-    image: StoryImage1,
+    image: MultiRecipient,
     imageAlt: "Freshly baked cookies",
     description:
       "Thank clients, celebrate your team, and make every recipient feel appreciated. Choose a gift, add a note, upload your list, and pick a delivery date. We'll handle the rest.",
@@ -292,7 +327,7 @@ export const corporateGiftingData = [
     id: "bulk-orders",
     type: "standard",
     title: "Bulk Orders",
-    image: StoryImage2,
+    image: BulkOrders,
     imageAlt: "Cookie gift collection",
     description:
       "Weddings, showers, conferences, birthdays: if there's a crowd, there should be cookies. Order in bulk for favors, welcome bags, and dessert tables, delivered in time for the big day.",
@@ -311,7 +346,11 @@ export const corporateGiftingData = [
   {
     id: "gift-image",
     type: "image",
-    image: StoryImage3,
+    image: NoAddress,
     imageAlt: "Tate's Bake Shop gift packaging",
   },
 ];
+
+
+
+

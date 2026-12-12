@@ -1,9 +1,8 @@
 
-import React from "react";
 import { useNavigate } from "react-router";
-import { corporateGiftingData } from "../../data/Data";
+import { CorporateGiftingData } from "../../data/Data";
 
-import PrimaryButton from "../../common//PrimaryButton/PrimaryButton";
+import PrimaryButton from "../../common/PrimaryButton/PrimaryButton";
 import "./CorporateGiftingSection.css";
 
 const CorporateGiftingSection = () => {
@@ -13,19 +12,18 @@ const CorporateGiftingSection = () => {
     <section className="corporate-gifting-section">
       <div className="corporate-gifting-container">
 
-        {corporateGiftingData.map((item) => (
+        {CorporateGiftingData.map((item) => (
           <article
             className={`corporate-gifting-card corporate-gifting-card--${item.type || "standard"}`}
             key={item.id}
           >
-            {/* TITLE */}
+
             {item.title && (
               <h2 className="corporate-gifting-title">
                 {item.title}
               </h2>
             )}
 
-            {/* IMAGE */}
             {item.image && (
               <div className="corporate-gifting-image">
                 <img
@@ -35,18 +33,20 @@ const CorporateGiftingSection = () => {
               </div>
             )}
 
-            {/* DESCRIPTION */}
             {item.description && (
               <p className="corporate-gifting-description">
                 {item.description}
               </p>
             )}
 
-            {/* REUSABLE PRIMARY BUTTON */}
             {item.buttonText && (
               <PrimaryButton
                 text={item.buttonText}
-                onClick={() => navigate(item.path)}
+                onClick={() => {
+                  if (item.path) {
+                    navigate(item.path);
+                  }
+                }}
               />
             )}
 

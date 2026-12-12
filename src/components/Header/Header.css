@@ -57,3 +57,32 @@
     display: block;
   }
 }
+
+
+/* =========================
+   SCROLL HEADER - TATE'S STYLE
+========================= */
+
+.header-scroll-container {
+  font-family: var(--ff-heading);
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  z-index: 999;
+
+  background-color: #fff;
+  transform: translateY(-100%);
+  visibility: hidden;
+
+  transition:
+    transform 300ms ease-in-out,
+    visibility 300ms ease-in-out;
+}
+
+.header-scroll-container.header-scroll-visible {
+  transform: translateY(0);
+  visibility: visible;
+}

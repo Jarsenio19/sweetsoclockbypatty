@@ -98,7 +98,7 @@ import JayjayxPattysAesteticHat2 from "../assets/Product/Merch/JayjayxPattysAest
 // ===============================
 
 export const categories = [
-  "Bakery Items",
+  "Bakery",
   "Cookies",
   "Gifting",
   "Merch",

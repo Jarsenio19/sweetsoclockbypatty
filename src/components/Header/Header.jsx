@@ -1,6 +1,6 @@
 
 import "./Header.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 
 import { LiaUserSolid } from "react-icons/lia";
@@ -17,54 +17,88 @@ import HamburgerButton from "../../common/HamburgerButton/HamburgerButton";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showHeader, setShowHeader] = useState(false);
 
   const navigate = useNavigate();
 
-  return (
-    <div className="header-container">
-      <div className="wrapper">
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
 
-        <Banner />
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
 
-        <div className="navigation">
+      if (currentScrollY <= 100) {
+        setShowHeader(false);
+      } else if (currentScrollY < lastScrollY) {
+        // Scrolling up
+        setShowHeader(true);
+      } else if (currentScrollY > lastScrollY) {
+        // Scrolling down
+        setShowHeader(false);
+      }
 
-          {/* MOBILE MENU BUTTON */}
-          <HamburgerButton
-            onClick={() => setMenuOpen(true)}
-          />
+      lastScrollY = currentScrollY;
+    };
 
-          {/* LOGO */}
-          <Logo />
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
-          {/* DESKTOP NAVIGATION */}
-          <Navigation />
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
-          {/* NAVIGATION ICONS */}
-          <div className="nav-icons">
+  const headerContent = (
+    <div className="wrapper">
+      <Banner />
 
-            <Search />
+      <div className="navigation">
 
-            {/* USER ICON */}
-            <LiaUserSolid
-              className="user-icon"
-              onClick={() => navigate("/signin")}
-              style={{ cursor: "pointer" }}
-            />
-
-            <Cart />
-
-          </div>
-        </div>
-
-        {/* MOBILE MENU */}
-        <MobileMenu
-          isOpen={menuOpen}
-          onClose={() => setMenuOpen(false)}
-          navItems={navItems}
+        <HamburgerButton
+          onClick={() => setMenuOpen(true)}
         />
 
+        <Logo />
+
+        <Navigation />
+
+        <div className="nav-icons">
+          <Search />
+
+          <LiaUserSolid
+            className="user-icon"
+            onClick={() => navigate("/signin")}
+            style={{ cursor: "pointer" }}
+          />
+
+          <Cart />
+        </div>
       </div>
+
+      <MobileMenu
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        navItems={navItems}
+      />
     </div>
+  );
+
+  return (
+    <>
+      {/* ORIGINAL HEADER - PRESERVES PAGE SPACE */}
+      <header className="header-container">
+        {headerContent}
+      </header>
+
+      {/* FIXED HEADER - APPEARS WHEN SCROLLING UP */}
+      <header
+        className={`header-scroll-container ${showHeader ? "header-scroll-visible" : ""
+          }`}
+      >
+        {headerContent}
+      </header>
+    </>
   );
 };
 
