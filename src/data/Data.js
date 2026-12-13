@@ -27,7 +27,7 @@ export const bannerData = [
 // ===============================
 
 
-import CookiesHero from "../assets/Hero/Cookies.png";
+import CookiesHero from "../assets/Hero/Landing.png";
 import CorporateGiftingHero from "../assets/Hero/CorporateGiftingHero.png";
 
 export const heroData = [
@@ -242,7 +242,7 @@ export const checkoutData = {
 // OUR STORY SECTIONS
 // ===============================
 
-import OurStory from "../assets/OurStory/OurStory.png";
+import OurStory from "../assets/Hero/OurStory.png";
 import TheWay from "../assets/OurStory/TheWay.png";
 import RealIngredients from "../assets/OurStory/RealIngredients.png";
 import CraftBaked from "../assets/OurStory/CraftBaked.png";
@@ -352,5 +352,25 @@ export const CorporateGiftingData = [
 ];
 
 
+// ===============================
+//  EVENTS
+// ===============================
 
+
+
+
+import SweetOclock from "../assets/Events/SweetOclock.png";
+
+export const EventSectionData = {
+  backgroundImage: SweetOclock,
+
+  message: {
+    before: "Place a bulk order (minimum 2) to a ",
+    highlight: "single address",
+    after: " in a few easy steps.",
+  },
+
+  shippingMessage: "Get free shipping when you spend $500.",
+  shippingNote: "(exclusions apply)",
+};
 

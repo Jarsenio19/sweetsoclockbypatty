@@ -1,0 +1,142 @@
+.event-header {
+  width: 100%;
+  min-height: 96px;
+  background: #fff;
+  border-bottom: 1px solid #e8e8e8;
+  display: flex;
+  align-items: center;
+  position: relative;
+  z-index: 100;
+}
+
+.event-header-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.event-header-logo {
+  width: 115px;
+}
+
+.event-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.event-powered-by {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-400);
+  font-weight: var(--fw-regular);
+  color: #777;
+}
+
+.event-powered-by strong {
+  font-size: var(--fs-600);
+  font-weight: var(--fw-bold);
+  color: #777;
+}
+
+.event-header-btn {
+  min-height: 40px;
+  padding-inline: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  background: #fff;
+  border: 1px solid #d6d6d6;
+  color: var(--clr-accent-100);
+
+  font-size: var(--ff-button);
+  font-weight: var(--fw-semi-bold);
+
+  cursor: pointer;
+  transition: background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.event-header-btn:hover {
+  background-color: var(--clr-neutral-100);
+  border-color: var(--clr-primary-400);
+}
+
+.event-signin-btn {
+  min-width: 83px;
+}
+
+.event-cart-btn {
+  min-width: 91px;
+  position: relative;
+}
+
+.event-cart-count {
+  min-width: 18px;
+  height: 18px;
+  padding-inline: 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background-color: var(--clr-primary-400);
+  color: #fff;
+
+  font-size: var(--fs-100);
+  font-weight: var(--fw-bold);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .event-header {
+    min-height: 75px;
+  }
+
+  .event-header-container {
+    padding-inline: 15px;
+  }
+
+  .event-header-logo {
+    width: 90px;
+  }
+
+  .event-header-actions {
+    gap: 8px;
+  }
+
+  .event-powered-by {
+    display: none;
+  }
+
+  .event-header-btn {
+    min-height: 36px;
+    padding-inline: 10px;
+    font-size: var(--fs-300);
+  }
+
+  .event-signin-btn,
+  .event-cart-btn {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .event-header-logo {
+    width: 75px;
+  }
+
+  .event-header-actions {
+    gap: 5px;
+  }
+}
