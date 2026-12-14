@@ -21,6 +21,7 @@ const ProductBox = ({ product, onProductClick }) => {
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => onProductClick?.(product)}
     >
+
       {/* PRODUCT IMAGE */}
       <div className="product-box-image">
 
@@ -53,6 +54,7 @@ const ProductBox = ({ product, onProductClick }) => {
 
       {/* PRODUCT INFORMATION */}
       <div className="product-box-info">
+
         <h3 className="product-box-name">
           {name}
         </h3>
@@ -60,6 +62,7 @@ const ProductBox = ({ product, onProductClick }) => {
         <p className="product-box-price">
           {price}
         </p>
+
       </div>
 
     </div>

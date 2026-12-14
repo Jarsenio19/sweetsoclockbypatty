@@ -837,10 +837,5 @@ export const carouselCardsData = [
     included: "1 Pound Cake Tea Loaf, 1 Chocolate Tea Loaf",
   },
 
-
-
-
-
 ];
-
 

@@ -321,7 +321,7 @@ export const CorporateGiftingData = [
     description:
       "Thank clients, celebrate your team, and make every recipient feel appreciated. Choose a gift, add a note, upload your list, and pick a delivery date. We'll handle the rest.",
     buttonText: "Shop Now",
-    path: "/ship-multiple-addresses",
+    path: "/gifts",
   },
   {
     id: "bulk-orders",

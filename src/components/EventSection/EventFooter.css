@@ -1,21 +1,26 @@
-/* FOOTER */
+/* =====================================
+   SHOP FOOTER
+===================================== */
 
 .shop-footer {
   width: 100%;
   min-height: 52px;
-  padding: 0 15px;
-  box-sizing: border-box;
+  background-color: #fff;
+  border-top: 1px solid #eeeeee;
+  font-family: var(--ff-body);
+  font-size: var(--fs-300);
+  font-weight: var(--fw-regular);
+  color: #080808;
+}
 
+/* CONTAINER */
+
+.shop-footer-container {
+  min-height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  background-color: #fff;
-  border-top: 1px solid #eeeeee;
-
-  font-family: inherit;
-  font-size: 13px;
-  color: #080808;
+  gap: 16px;
 }
 
 /* LEFT SIDE */
@@ -34,11 +39,11 @@
 }
 
 .shop-footer-left strong {
-  font-weight: 700;
+  font-weight: var(--fw-bold);
 }
 
 .shop-footer-left a {
-  color: #080808;
+  color: inherit;
   text-decoration: underline;
   margin-left: 3px;
 }
@@ -53,12 +58,12 @@
 }
 
 .shop-footer-right a {
-  color: #080808;
+  color: inherit;
   text-decoration: underline;
 }
 
 .shop-footer-right span {
-  color: #080808;
+  color: inherit;
 }
 
 .shop-footer-powered {
@@ -68,22 +73,28 @@
 }
 
 .shop-footer-powered strong {
-  font-size: 17px;
-  font-weight: 900;
+  font-size: var(--fs-700);
+  font-weight: var(--fw-bold);
   letter-spacing: -1px;
 }
 
 /* HOVER */
 
-.shop-footer a:hover {
-  color: #777;
+.shop-footer a {
+  transition: color 0.2s ease;
 }
 
-/* TABLET */
+.shop-footer a:hover {
+  color: var(--clr-primary-400);
+}
+
+/* =====================================
+   TABLET
+===================================== */
 
 @media (max-width: 768px) {
-  .shop-footer {
-    padding: 12px 16px;
+  .shop-footer-container {
+    padding-block: 12px;
     flex-wrap: wrap;
     gap: 12px;
   }
@@ -94,15 +105,20 @@
   }
 }
 
-/* MOBILE */
+/* =====================================
+   MOBILE
+===================================== */
 
 @media (max-width: 480px) {
-  .shop-footer {
+  .shop-footer-container {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    padding: 15px 12px;
-    font-size: 12px;
+    padding-block: 15px;
+  }
+
+  .shop-footer {
+    font-size: var(--fs-100);
   }
 
   .shop-footer-left {
@@ -117,6 +133,6 @@
   }
 
   .shop-footer-powered strong {
-    font-size: 15px;
+    font-size: var(--fs-600);
   }
 }

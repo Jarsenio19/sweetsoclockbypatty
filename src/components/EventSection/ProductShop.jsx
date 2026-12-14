@@ -7,37 +7,42 @@ import EventFooter from "./EventFooter";
 const ProductShop = ({
   products = [],
   onProductClick,
+  productType = "GIFTING",
+  limit,
 }) => {
   const [search, setSearch] = useState("");
   const [priceFilter, setPriceFilter] = useState("all");
   const [sortBy, setSortBy] = useState("featured");
 
-  // Convert price into a number
+  // CONVERT PRICE INTO A NUMBER
   const getPrice = (price) => {
     return Number(String(price).replace(/[^0-9.]/g, "")) || 0;
   };
 
-  // Show only GIFTING products
-  const giftingProducts = useMemo(() => {
+  // FORMAT PRICE
+  const formatPrice = (price) => {
+    return `$${getPrice(price).toFixed(2)}`;
+  };
+
+  // FILTER PRODUCTS BY TYPE
+  const categoryProducts = useMemo(() => {
     return products.filter((product) => {
       const types = Array.isArray(product.productType)
         ? product.productType
         : [product.productType];
 
-      return types.includes("GIFTING");
+      return types.includes(productType);
     });
-  }, [products]);
+  }, [products, productType]);
 
-  // Search, filter and sort gifting products
+  // SEARCH, FILTER AND SORT
   const filteredProducts = useMemo(() => {
-    let result = [...giftingProducts];
+    let result = [...categoryProducts];
 
     // SEARCH
     if (search.trim()) {
       result = result.filter((product) =>
-        product.name
-          ?.toLowerCase()
-          .includes(search.toLowerCase())
+        product.name?.toLowerCase().includes(search.toLowerCase())
       );
     }
 
@@ -61,7 +66,7 @@ const ProductShop = ({
       );
     }
 
-    // SORT PRODUCTS
+    // SORT
     if (sortBy === "lowToHigh") {
       result.sort(
         (a, b) => getPrice(a.price) - getPrice(b.price)
@@ -75,16 +80,21 @@ const ProductShop = ({
     }
 
     if (sortBy === "name") {
-      result.sort((a, b) =>
-        a.name.localeCompare(b.name)
-      );
+      result.sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    // LIMIT PRODUCTS
+    if (typeof limit === "number") {
+      result = result.slice(0, limit);
     }
 
     return result;
-  }, [giftingProducts, search, priceFilter, sortBy]);
+
+  }, [categoryProducts, search, priceFilter, sortBy, limit]);
 
   return (
     <section className="product-shop">
+
       <div className="container">
 
         {/* SHOP TOOLBAR */}
@@ -92,6 +102,7 @@ const ProductShop = ({
 
           {/* SEARCH */}
           <div className="shop-search">
+
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -104,7 +115,7 @@ const ProductShop = ({
 
             <input
               type="text"
-              placeholder="Search gifting products"
+              placeholder={`Search ${productType.toLowerCase()} products`}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -119,24 +130,27 @@ const ProductShop = ({
                 ×
               </button>
             )}
+
           </div>
 
           {/* PRICE FILTER */}
           <div className="shop-price-filter">
+
             <select
               value={priceFilter}
               onChange={(e) => setPriceFilter(e.target.value)}
-              aria-label="Filter by price"
             >
               <option value="all">Price</option>
               <option value="under20">Under $20</option>
               <option value="20to40">$20 - $40</option>
               <option value="over40">Over $40</option>
             </select>
+
           </div>
 
           {/* SORT */}
           <div className="shop-sort">
+
             <label htmlFor="shop-sort-select">
               Sort by
             </label>
@@ -146,11 +160,12 @@ const ProductShop = ({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
             >
-              <option value="featured">Featured gifts</option>
+              <option value="featured">Featured</option>
               <option value="lowToHigh">Price: Low to High</option>
               <option value="highToLow">Price: High to Low</option>
               <option value="name">Alphabetically</option>
             </select>
+
           </div>
 
         </div>
@@ -159,27 +174,41 @@ const ProductShop = ({
         <div className="product-shop-grid">
 
           {filteredProducts.length > 0 ? (
+
             filteredProducts.map((product, index) => (
+
               <ProductBox
                 key={`${product.name}-${index}`}
-                product={product}
+                product={{
+                  ...product,
+                  price: formatPrice(product.price),
+                }}
                 onProductClick={onProductClick}
               />
+
             ))
+
           ) : (
+
             <div className="product-shop-empty">
-              <h3>No gifting products found</h3>
+
+              <h3>
+                No {productType.toLowerCase()} products found
+              </h3>
+
               <p>
                 Try searching for another product.
               </p>
+
             </div>
+
           )}
 
         </div>
 
-        <EventFooter />
 
       </div>
+
     </section>
   );
 };
