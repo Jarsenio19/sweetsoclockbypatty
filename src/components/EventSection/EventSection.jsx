@@ -1,4 +1,3 @@
-
 import React from "react";
 import "./EventSection.css";
 import { EventSectionData } from "../../data/Data";
@@ -41,5 +40,4 @@ const EventSection = () => {
     </section>
   );
 };
-
 export default EventSection;

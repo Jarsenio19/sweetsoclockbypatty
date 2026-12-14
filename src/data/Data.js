@@ -124,7 +124,7 @@ export const dropdownData = {
           { label: "Gift Sets", category: "gifting" },
           { label: "Party Favors", category: "Party-Favors" },
           { label: "Corporate Gifting", path: "/our-corporate-gifting" },
-          { label: "Events", category: "gifting" },
+          { label: "Events", path: "/events" },
           { label: "Shop All Gifts", category: "gifting" },
         ],
       },
@@ -332,7 +332,7 @@ export const CorporateGiftingData = [
     description:
       "Weddings, showers, conferences, birthdays: if there's a crowd, there should be cookies. Order in bulk for favors, welcome bags, and dessert tables, delivered in time for the big day.",
     buttonText: "Shop Now",
-    path: "/shop?category=gifting",
+    path: "/events",
   },
   {
     id: "e-gifting",

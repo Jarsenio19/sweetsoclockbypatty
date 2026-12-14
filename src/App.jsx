@@ -12,6 +12,7 @@ import ScrollToTop from "./common/ScrollToTop/ScrollToTop";
 import OurStory from "./pages/OurStory";
 import CorporateGifting from "./pages/CorporateGifting";
 import Events from "./pages/Events";
+import Gifts from "./pages/Gifts";
 
 const App = () => {
   return (
@@ -27,6 +28,7 @@ const App = () => {
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/our-corporate-gifting" element={<CorporateGifting />} />
         <Route path="/events" element={<Events />} />
+        <Route path="/gifts" element={<Gifts />} />
       </Routes>
     </>
   );
