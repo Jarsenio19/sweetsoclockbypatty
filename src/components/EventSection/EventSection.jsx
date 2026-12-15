@@ -2,7 +2,9 @@ import React from "react";
 import "./EventSection.css";
 import { EventSectionData } from "../../data/Data";
 
-const EventSection = () => {
+const EventSection = ({ pageType = "events" }) => {
+  const data = EventSectionData[pageType];
+
   return (
     <section className="container event-section">
 
@@ -10,7 +12,7 @@ const EventSection = () => {
       <div
         className="event-section-banner"
         style={{
-          backgroundImage: `url(${EventSectionData.backgroundImage})`,
+          backgroundImage: `url(${data.backgroundImage})`,
         }}
       >
         <div className="event-section-border"></div>
@@ -19,9 +21,9 @@ const EventSection = () => {
       {/* Bottom Message */}
       <div className="event-section-message">
         <p>
-          {EventSectionData.message.before}
-          <strong>{EventSectionData.message.highlight}</strong>
-          {EventSectionData.message.after}
+          {data.message.before}
+          <strong>{data.message.highlight}</strong>
+          {data.message.after}
         </p>
       </div>
 
@@ -30,14 +32,15 @@ const EventSection = () => {
         <div className="event-shipping-content">
           <p>
             <span className="event-shipping-icon">♧</span>
-            {EventSectionData.shippingMessage}
+            {data.shippingMessage}
           </p>
 
-          <small>{EventSectionData.shippingNote}</small>
+          <small>{data.shippingNote}</small>
         </div>
       </div>
 
     </section>
   );
 };
+
 export default EventSection;

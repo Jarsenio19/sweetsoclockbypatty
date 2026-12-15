@@ -27,8 +27,8 @@ export const bannerData = [
 // ===============================
 
 
-import CookiesHero from "../assets/Hero/Landing.png";
-import CorporateGiftingHero from "../assets/Hero/CorporateGiftingHero.png";
+import CookiesHero from "../assets/Hero/Landing.webp";
+import CorporateGiftingHero from "../assets/Hero/CorporateGiftingHero.webp";
 
 export const heroData = [
   {
@@ -168,7 +168,7 @@ export const dropdownData = {
 
 export const navItems = [
   { label: "Shop", key: "shop", path: "/shop" },
-  { label: "Cookies", key: "cookies" },
+  { label: "Cookies", key: "cookies", },
   { label: "Bakery", key: "bakery" },
   { label: "Gifting", key: "gifting" },
   { label: "Our Story", key: "story", path: "/our-story" },
@@ -360,17 +360,28 @@ export const CorporateGiftingData = [
 
 
 import SweetOclock from "../assets/Events/SweetOclock.png";
+import SweetOclock1 from "../assets/Events/SweetOclock1.png";
 
 export const EventSectionData = {
-  backgroundImage: SweetOclock,
-
-  message: {
-    before: "Place a bulk order (minimum 2) to a ",
-    highlight: "single address",
-    after: " in a few easy steps.",
+  events: {
+    backgroundImage: SweetOclock,
+    message: {
+      before: "Place a bulk order (minimum 2) to a ",
+      highlight: "single address",
+      after: " in a few easy steps.",
+    },
+    shippingMessage: "Get free shipping when you spend $500.",
+    shippingNote: "(exclusions apply)",
   },
 
-  shippingMessage: "Get free shipping when you spend $500.",
-  shippingNote: "(exclusions apply)",
+  gifts: {
+    backgroundImage: SweetOclock1,
+    message: {
+      before: "Send gifts to multiple recipients - ",
+      highlight: "just upload their addresses",
+      after: " or send e-gifts and let your recipients fill in the rest.",
+    },
+    shippingMessage: "Get 10% off when you spend $500, get 15% off when you spend $2,500, and get 20% off when you spend $10,000.",
+    shippingNote: "(product discounts exclude taxes and shipping fees - exclusions apply)",
+  },
 };
-

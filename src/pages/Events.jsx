@@ -11,13 +11,14 @@ const Events = () => {
   return (
     <>
       <HeaderEvent />
-      <EventSection />
+      <EventSection pageType="events" />
 
       <ProductShop
         products={carouselCardsData}
         productType="GIFTING"
         limit={12}
       />
+
       <EventFooter />
     </>
   );

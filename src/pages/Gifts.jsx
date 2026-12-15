@@ -12,13 +12,14 @@ const Gifts = () => {
   return (
     <>
       <HeaderEvent />
-      <EventSection />
+      <EventSection pageType="gifts" />
 
       <ProductShop
         products={carouselCardsData}
         productType="COOKIES"
         limit={12}
       />
+
       <AddOnProducts />
       <EventFooter />
     </>
