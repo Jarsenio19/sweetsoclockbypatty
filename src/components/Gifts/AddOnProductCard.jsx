@@ -1,5 +1,5 @@
-
 import React, { useState } from "react";
+import ViewButton from "../EventSection/ViewButton";
 import "./AddOnProductCard.css";
 
 const AddOnProductCard = ({ product, onProductClick }) => {
@@ -26,8 +26,6 @@ const AddOnProductCard = ({ product, onProductClick }) => {
       }}
     >
 
-      {/* PRODUCT IMAGE */}
-
       <div className="addon-product-image">
 
         <img
@@ -36,9 +34,13 @@ const AddOnProductCard = ({ product, onProductClick }) => {
           loading="lazy"
         />
 
-      </div>
+        <ViewButton
+          isHovered={isHovered}
+          productName={name}
+          onClick={() => onProductClick?.(product)}
+        />
 
-      {/* PRODUCT INFORMATION */}
+      </div>
 
       <div className="addon-product-info">
 
