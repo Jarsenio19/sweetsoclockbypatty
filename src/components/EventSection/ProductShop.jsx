@@ -1,8 +1,8 @@
 
 import React, { useMemo, useState } from "react";
 import ProductBox from "./ProductBox";
+import ProductModal from "./ProductModal";
 import "./ProductShop.css";
-import EventFooter from "./EventFooter";
 
 const ProductShop = ({
   products = [],
@@ -13,6 +13,31 @@ const ProductShop = ({
   const [search, setSearch] = useState("");
   const [priceFilter, setPriceFilter] = useState("all");
   const [sortBy, setSortBy] = useState("featured");
+
+  // MODAL STATES
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // OPEN PRODUCT MODAL
+  const handleProductClick = (product) => {
+    setSelectedProduct(product);
+    setIsModalOpen(true);
+
+    onProductClick?.(product);
+  };
+
+  // CLOSE PRODUCT MODAL
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedProduct(null);
+  };
+
+  // ADD TO CART
+  const handleAddToCart = (product) => {
+    console.log("Added to cart:", product);
+
+    // Connect your cart functionality here.
+  };
 
   // CONVERT PRICE INTO A NUMBER
   const getPrice = (price) => {
@@ -39,14 +64,12 @@ const ProductShop = ({
   const filteredProducts = useMemo(() => {
     let result = [...categoryProducts];
 
-    // SEARCH
     if (search.trim()) {
       result = result.filter((product) =>
         product.name?.toLowerCase().includes(search.toLowerCase())
       );
     }
 
-    // PRICE FILTER
     if (priceFilter === "under20") {
       result = result.filter(
         (product) => getPrice(product.price) < 20
@@ -66,7 +89,6 @@ const ProductShop = ({
       );
     }
 
-    // SORT
     if (sortBy === "lowToHigh") {
       result.sort(
         (a, b) => getPrice(a.price) - getPrice(b.price)
@@ -83,133 +105,121 @@ const ProductShop = ({
       result.sort((a, b) => a.name.localeCompare(b.name));
     }
 
-    // LIMIT PRODUCTS
     if (typeof limit === "number") {
       result = result.slice(0, limit);
     }
 
     return result;
-
   }, [categoryProducts, search, priceFilter, sortBy, limit]);
 
   return (
-    <section className="product-shop">
+    <>
+      <section className="product-shop">
+        <div className="container">
 
-      <div className="container">
+          {/* SHOP TOOLBAR */}
+          <div className="product-shop-toolbar">
 
-        {/* SHOP TOOLBAR */}
-        <div className="product-shop-toolbar">
-
-          {/* SEARCH */}
-          <div className="shop-search">
-
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.7"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="m16 16 4 4" />
-            </svg>
-
-            <input
-              type="text"
-              placeholder={`Search ${productType.toLowerCase()} products`}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-
-            {search && (
-              <button
-                type="button"
-                className="clear-search"
-                onClick={() => setSearch("")}
-                aria-label="Clear search"
+            {/* SEARCH */}
+            <div className="shop-search">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
               >
-                ×
-              </button>
-            )}
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 4 4" />
+              </svg>
 
-          </div>
-
-          {/* PRICE FILTER */}
-          <div className="shop-price-filter">
-
-            <select
-              value={priceFilter}
-              onChange={(e) => setPriceFilter(e.target.value)}
-            >
-              <option value="all">Price</option>
-              <option value="under20">Under $20</option>
-              <option value="20to40">$20 - $40</option>
-              <option value="over40">Over $40</option>
-            </select>
-
-          </div>
-
-          {/* SORT */}
-          <div className="shop-sort">
-
-            <label htmlFor="shop-sort-select">
-              Sort by
-            </label>
-
-            <select
-              id="shop-sort-select"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-            >
-              <option value="featured">Featured</option>
-              <option value="lowToHigh">Price: Low to High</option>
-              <option value="highToLow">Price: High to Low</option>
-              <option value="name">Alphabetically</option>
-            </select>
-
-          </div>
-
-        </div>
-
-        {/* PRODUCT GRID */}
-        <div className="product-shop-grid">
-
-          {filteredProducts.length > 0 ? (
-
-            filteredProducts.map((product, index) => (
-
-              <ProductBox
-                key={`${product.name}-${index}`}
-                product={{
-                  ...product,
-                  price: formatPrice(product.price),
-                }}
-                onProductClick={onProductClick}
+              <input
+                type="text"
+                placeholder={`Search ${productType.toLowerCase()} products`}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
               />
 
-            ))
-
-          ) : (
-
-            <div className="product-shop-empty">
-
-              <h3>
-                No {productType.toLowerCase()} products found
-              </h3>
-
-              <p>
-                Try searching for another product.
-              </p>
-
+              {search && (
+                <button
+                  type="button"
+                  className="clear-search"
+                  onClick={() => setSearch("")}
+                  aria-label="Clear search"
+                >
+                  ×
+                </button>
+              )}
             </div>
 
-          )}
+            {/* PRICE FILTER */}
+            <div className="shop-price-filter">
+              <select
+                value={priceFilter}
+                onChange={(e) => setPriceFilter(e.target.value)}
+              >
+                <option value="all">Price</option>
+                <option value="under20">Under $20</option>
+                <option value="20to40">$20 - $40</option>
+                <option value="over40">Over $40</option>
+              </select>
+            </div>
+
+            {/* SORT */}
+            <div className="shop-sort">
+              <label htmlFor="shop-sort-select">
+                Sort by
+              </label>
+
+              <select
+                id="shop-sort-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+              >
+                <option value="featured">Featured</option>
+                <option value="lowToHigh">Price: Low to High</option>
+                <option value="highToLow">Price: High to Low</option>
+                <option value="name">Alphabetically</option>
+              </select>
+            </div>
+          </div>
+
+          {/* PRODUCT GRID */}
+          <div className="product-shop-grid">
+            {filteredProducts.length > 0 ? (
+              filteredProducts.map((product, index) => (
+                <ProductBox
+                  key={`${product.name}-${index}`}
+                  product={{
+                    ...product,
+                    price: formatPrice(product.price),
+                  }}
+                  onProductClick={handleProductClick}
+                />
+              ))
+            ) : (
+              <div className="product-shop-empty">
+                <h3>
+                  No {productType.toLowerCase()} products found
+                </h3>
+
+                <p>
+                  Try searching for another product.
+                </p>
+              </div>
+            )}
+          </div>
 
         </div>
+      </section>
 
-
-      </div>
-
-    </section>
+      {/* PRODUCT MODAL */}
+      <ProductModal
+        isOpen={isModalOpen}
+        onClose={handleCloseModal}
+        product={selectedProduct}
+        onAddToCart={handleAddToCart}
+      />
+    </>
   );
 };
 

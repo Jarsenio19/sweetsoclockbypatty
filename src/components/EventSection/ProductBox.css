@@ -1,4 +1,6 @@
-/* PRODUCT BOX */
+/* =================================
+   PRODUCT BOX
+================================= */
 
 .product-box {
   width: 100%;
@@ -14,7 +16,9 @@
   border-color: #999;
 }
 
-/* PRODUCT IMAGE */
+/* =================================
+   PRODUCT IMAGE
+================================= */
 
 .product-box-image {
   width: 100%;
@@ -36,59 +40,14 @@
   transform: scale(1.02);
 }
 
-/* VIEW BUTTON */
-
-.product-view-btn {
-  position: absolute;
-  left: 50%;
-  bottom: 16px;
-  transform: translate(-50%, 10px);
-
-  background-color: var(--clr-primary-400);
-  color: #fff;
-
-  border: none;
-  padding: 10px 16px;
-  min-width: 67px;
-
-  font-family: var(--ff-button);
-  font-size: var(--ff-button);
-  font-weight: var(--fw-semi-bold);
-
-  cursor: pointer;
-
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-
-  transition:
-    opacity 0.25s ease,
-    transform 0.25s ease,
-    visibility 0.25s ease,
-    background-color 0.25s ease;
-}
-
-/* SHOW BUTTON ON HOVER */
-
-.product-box:hover .product-view-btn,
-.product-view-btn.show {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate(-50%, 0);
-}
-
-/* BUTTON HOVER */
-
-.product-view-btn:hover {
-  background-color: hsl(11, 65%, 47%);
-}
-
-/* PRODUCT INFORMATION */
+/* =================================
+   PRODUCT INFORMATION
+================================= */
 
 .product-box-info {
   padding: 16px;
   min-height: 112px;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -112,9 +71,12 @@
   font-weight: var(--fw-regular);
 }
 
-/* RESPONSIVE */
+/* =================================
+   RESPONSIVE
+================================= */
 
 @media (max-width: 768px) {
+
   .product-box-info {
     padding: 12px;
     min-height: 100px;
@@ -125,18 +87,4 @@
     font-size: var(--fs-400);
   }
 
-  .product-view-btn {
-    bottom: 12px;
-  }
-}
-
-/* TOUCH DEVICES */
-
-@media (hover: none) {
-  .product-view-btn {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translate(-50%, 0);
-  }
 }
