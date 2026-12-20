@@ -61,11 +61,11 @@ export const CorporateData = [
 // CARDS
 // ===============================
 
-import Design1 from "../assets/Card/Design1.png";
-import Design2 from "../assets/Card/Design2.png";
-import Design3 from "../assets/Card/Design3.png";
-import Design4 from "../assets/Card/Design4.png";
-import Design5 from "../assets/Card/Design5.png";
+import Design1 from "../assets/Card/Design1.webp";
+import Design2 from "../assets/Card/Design2.webp";
+import Design3 from "../assets/Card/Design3.webp";
+import Design4 from "../assets/Card/Design4.webp";
+import Design5 from "../assets/Card/Design5.webp";
 
 export const cards = [
   {
@@ -242,11 +242,11 @@ export const checkoutData = {
 // OUR STORY SECTIONS
 // ===============================
 
-import OurStory from "../assets/Hero/OurStory.png";
-import TheWay from "../assets/OurStory/TheWay.png";
-import RealIngredients from "../assets/OurStory/RealIngredients.png";
-import CraftBaked from "../assets/OurStory/CraftBaked.png";
-import VisitPattys from "../assets/OurStory/VisitPattys.png";
+import OurStory from "../assets/Hero/OurStory.webp";
+import TheWay from "../assets/OurStory/TheWay.webp";
+import RealIngredients from "../assets/OurStory/RealIngredients.webp";
+import CraftBaked from "../assets/OurStory/CraftBaked.webp";
+import VisitPattys from "../assets/OurStory/VisitPattys.webp";
 
 
 
@@ -306,9 +306,9 @@ export const storySectionData = [
 // ===============================
 
 
-import MultiRecipient from "../assets/Corporate/MultiRecipient.png";
-import BulkOrders from "../assets/Corporate/BulkOrders.png";
-import NoAddress from "../assets/Corporate/NoAddress.png";
+import MultiRecipient from "../assets/Corporate/MultiRecipient.webp";
+import BulkOrders from "../assets/Corporate/BulkOrders.webp";
+import NoAddress from "../assets/Corporate/NoAddress.webp";
 
 
 export const CorporateGiftingData = [
@@ -359,8 +359,8 @@ export const CorporateGiftingData = [
 
 
 
-import SweetOclock from "../assets/Events/SweetOclock.png";
-import SweetOclock1 from "../assets/Events/SweetOclock1.png";
+import SweetOclock from "../assets/Events/SweetOclock.webp";
+import SweetOclock1 from "../assets/Events/SweetOclock1.webp";
 
 export const EventSectionData = {
   events: {
