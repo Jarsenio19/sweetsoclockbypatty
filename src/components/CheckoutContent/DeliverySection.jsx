@@ -1,8 +1,7 @@
 
-import React from "react";
-
 import AddressFields from "./AddressFields";
 import ShippingAddressCard from "./ShippingAddressCard";
+
 import "./DeliverySection.css";
 
 const DeliverySection = ({
@@ -19,17 +18,22 @@ const DeliverySection = ({
   cartItems,
   countries,
 }) => {
+
   return (
     <section className="checkout-section">
 
       <h3>Delivery</h3>
 
+      {/* SINGLE SHIPPING ADDRESS */}
       {!multipleAddresses ? (
+
         <>
+
           <AddressFields
             address={shippingAddress}
             onChange={updateShipping}
             countries={countries}
+            showPhone={true}
           />
 
           <button
@@ -39,28 +43,39 @@ const DeliverySection = ({
           >
             Want to ship to more than one address?
           </button>
+
         </>
+
       ) : (
+
+        /* MULTIPLE SHIPPING ADDRESSES */
+
         <div className="multiple-address-container">
 
           <p className="multiple-address-description">
-            Add shipping addresses and select where each product
-            should be delivered.
+            Add shipping addresses and select where each
+            product should be delivered.
           </p>
 
-          {/* PRIMARY ADDRESS */}
+          {/* PRIMARY SHIPPING ADDRESS */}
+
           <div className="additional-address-card">
+
             <h4>Primary shipping address</h4>
 
             <AddressFields
               address={shippingAddress}
               onChange={updateShipping}
               countries={countries}
+              showPhone={true}
             />
+
           </div>
 
-          {/* ADDITIONAL ADDRESSES */}
+          {/* ADDITIONAL SHIPPING ADDRESSES */}
+
           {additionalAddresses.map((address, index) => (
+
             <ShippingAddressCard
               key={address.id}
               address={address}
@@ -73,9 +88,11 @@ const DeliverySection = ({
               }
               countries={countries}
             />
+
           ))}
 
           {/* ADD SHIPPING ADDRESS */}
+
           <button
             type="button"
             className="add-address-btn"
@@ -84,26 +101,40 @@ const DeliverySection = ({
             + Add shipping address
           </button>
 
-          {/* ASSIGN PRODUCTS */}
+          {/* PRODUCT ADDRESS ASSIGNMENTS */}
+
           <div className="product-address-assignments">
 
             <h4>Assign products to addresses</h4>
 
+            <p className="multiple-address-description">
+              Choose a delivery address for each product.
+            </p>
+
             {cartItems.map((item, index) => (
+
               <div
                 className="multiple-address-product"
                 key={`${item.name}-${index}`}
               >
 
                 <div className="multiple-address-product-info">
+
                   <strong>{item.name}</strong>
-                  <span>Quantity: {item.quantity}</span>
+
+                  <span>
+                    Quantity: {item.quantity}
+                  </span>
+
                 </div>
 
                 <select
                   value={productAddresses[index] || "main"}
                   onChange={(e) =>
-                    assignProductAddress(index, e.target.value)
+                    assignProductAddress(
+                      index,
+                      e.target.value
+                    )
                   }
                 >
 
@@ -111,23 +142,29 @@ const DeliverySection = ({
                     Primary shipping address
                   </option>
 
-                  {additionalAddresses.map((address, addressIndex) => (
-                    <option
-                      key={address.id}
-                      value={address.id}
-                    >
-                      Shipping address {addressIndex + 2}
-                    </option>
-                  ))}
+                  {additionalAddresses.map(
+                    (address, addressIndex) => (
+
+                      <option
+                        key={address.id}
+                        value={address.id}
+                      >
+                        Shipping address {addressIndex + 2}
+                      </option>
+
+                    )
+                  )}
 
                 </select>
 
               </div>
+
             ))}
 
           </div>
 
-          {/* USE ONE ADDRESS */}
+          {/* SWITCH BACK TO SINGLE ADDRESS */}
+
           <button
             type="button"
             className="add-address-btn"
@@ -137,9 +174,11 @@ const DeliverySection = ({
           </button>
 
         </div>
+
       )}
 
       {/* SHIPPING METHOD */}
+
       <div className="shipping-method">
 
         <h4>Shipping method</h4>

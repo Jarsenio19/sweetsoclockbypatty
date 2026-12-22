@@ -1,17 +1,20 @@
 
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
-import { BrowserRouter } from 'react-router'
-import { CartProvider } from './context/CartContext'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router";
+import { Provider } from "react-redux";
 
-createRoot(document.getElementById('root')).render(
+import App from "./App.jsx";
+import { Store } from "./redux/store.js";
+
+import "./index.css";
+
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <BrowserRouter>
-      <CartProvider>
+    <Provider store={Store}>
+      <BrowserRouter>
         <App />
-      </CartProvider>
-    </BrowserRouter>
-  </StrictMode>,
-)
+      </BrowserRouter>
+    </Provider>
+  </StrictMode>
+);

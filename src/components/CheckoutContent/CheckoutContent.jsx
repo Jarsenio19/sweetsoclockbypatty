@@ -1,9 +1,12 @@
 
 import React, { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
 
 import Logo from "../../common/Logo/Logo";
 import { checkoutData } from "../../data/Data";
+
+import { clearCart } from "../../redux/Features/Cart/CartSlice";
 
 import "./CheckoutContent.css";
 
@@ -16,14 +19,18 @@ import PaymentSection from "./PaymentSection";
 import ExpressCheckout from "./ExpressCheckout";
 
 const CheckoutContent = () => {
+
   const location = useLocation();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   // =========================================
-  // CART DATA
+  // REDUX CART DATA
   // =========================================
 
-  const cartItems = location.state?.cartItems || [];
+  const cartItems = useSelector(
+    (state) => state.cart.items
+  );
 
   // =========================================
   // PRICE CONVERSION
@@ -126,7 +133,7 @@ const CheckoutContent = () => {
   };
 
   // =========================================
-  // ENABLE / DISABLE MULTIPLE ADDRESSES
+  // TOGGLE MULTIPLE ADDRESSES
   // =========================================
 
   const toggleMultipleAddresses = () => {
@@ -145,7 +152,7 @@ const CheckoutContent = () => {
   };
 
   // =========================================
-  // ADD NEW SHIPPING ADDRESS
+  // ADD SHIPPING ADDRESS
   // =========================================
 
   const addShippingAddress = () => {
@@ -167,10 +174,11 @@ const CheckoutContent = () => {
   };
 
   // =========================================
-  // REMOVE ADDITIONAL SHIPPING ADDRESS
+  // REMOVE SHIPPING ADDRESS
   // =========================================
 
   const removeShippingAddress = (id) => {
+
     setAdditionalAddresses((prev) =>
       prev.filter((address) => address.id !== id)
     );
@@ -192,11 +200,13 @@ const CheckoutContent = () => {
   // =========================================
 
   const applyDiscount = () => {
+
     if (!discountCode.trim()) {
       setDiscountMessage("Please enter a discount code.");
     } else {
       setDiscountMessage("Please enter a valid discount code.");
     }
+
   };
 
   // =========================================
@@ -204,13 +214,18 @@ const CheckoutContent = () => {
   // =========================================
 
   const handlePayment = (e) => {
+
     e.preventDefault();
 
     if (!cartItems.length) return;
 
+    // VALIDATE MULTIPLE ADDRESSES
+
     if (multipleAddresses) {
+
       const unassignedProducts = cartItems.filter(
         (_, index) => {
+
           const addressId = productAddresses[index] || "main";
 
           if (addressId === "main") {
@@ -231,6 +246,7 @@ const CheckoutContent = () => {
             !address.city ||
             !address.zip
           );
+
         }
       );
 
@@ -240,7 +256,10 @@ const CheckoutContent = () => {
         );
         return;
       }
+
     }
+
+    // VALIDATE BILLING ADDRESS
 
     if (
       !sameBilling &&
@@ -250,11 +269,19 @@ const CheckoutContent = () => {
         !billingAddress.zip
       )
     ) {
+
       alert("Please complete your billing address.");
       return;
+
     }
 
+    // CLEAR REDUX CART
+    // DEMO ONLY: clear after actual payment confirmation in production.
+
+    dispatch(clearCart());
+
     alert("Checkout information completed!");
+
   };
 
   // =========================================
@@ -262,7 +289,9 @@ const CheckoutContent = () => {
   // =========================================
 
   if (!cartItems.length) {
+
     return (
+
       <div className="checkout-empty">
 
         <Logo />
@@ -278,7 +307,9 @@ const CheckoutContent = () => {
         </button>
 
       </div>
+
     );
+
   }
 
   // =========================================
@@ -286,20 +317,21 @@ const CheckoutContent = () => {
   // =========================================
 
   return (
+
     <div className="checkout-container">
 
-      {/* REUSABLE HEADER */}
+      {/* HEADER */}
+
       <CheckoutHeader />
 
-      {/* =================================
-          LEFT SIDE - CHECKOUT FORM
-      ================================= */}
+      {/* LEFT SIDE */}
 
       <main className="checkout-main">
 
         <div className="checkout-form-wrapper">
 
           {/* EXPRESS CHECKOUT */}
+
           <ExpressCheckout
             setPaymentMethod={setPaymentMethod}
           />
@@ -307,6 +339,7 @@ const CheckoutContent = () => {
           <form onSubmit={handlePayment}>
 
             {/* CONTACT */}
+
             <ContactSection
               email={email}
               setEmail={setEmail}
@@ -316,6 +349,7 @@ const CheckoutContent = () => {
             />
 
             {/* GIFT MESSAGE */}
+
             <GiftMessage
               giftMessageEnabled={giftMessageEnabled}
               setGiftMessageEnabled={setGiftMessageEnabled}
@@ -324,6 +358,7 @@ const CheckoutContent = () => {
             />
 
             {/* DELIVERY */}
+
             <DeliverySection
               multipleAddresses={multipleAddresses}
               setMultipleAddresses={setMultipleAddresses}
@@ -340,6 +375,7 @@ const CheckoutContent = () => {
             />
 
             {/* PAYMENT */}
+
             <PaymentSection
               paymentMethod={paymentMethod}
               setPaymentMethod={setPaymentMethod}
@@ -351,6 +387,7 @@ const CheckoutContent = () => {
             />
 
             {/* PAY NOW */}
+
             <button
               type="submit"
               className="checkout-pay-btn"
@@ -361,15 +398,18 @@ const CheckoutContent = () => {
           </form>
 
           {/* FOOTER */}
+
           <footer className="checkout-footer">
 
             {checkoutData.policies.map((policy) => (
+
               <a
                 key={policy}
                 href={`#${policy.toLowerCase().replaceAll(" ", "-")}`}
               >
                 {policy}
               </a>
+
             ))}
 
           </footer>
@@ -378,9 +418,7 @@ const CheckoutContent = () => {
 
       </main>
 
-      {/* =================================
-          RIGHT SIDE - ORDER SUMMARY
-      ================================= */}
+      {/* RIGHT SIDE - ORDER SUMMARY */}
 
       <OrderSummary
         cartItems={cartItems}
@@ -395,7 +433,9 @@ const CheckoutContent = () => {
       />
 
     </div>
+
   );
+
 };
 
 export default CheckoutContent;

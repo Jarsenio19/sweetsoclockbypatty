@@ -12,18 +12,24 @@ const QuantityControl = ({
   return (
     <div className="quantity-control">
 
+      {/* DECREASE QUANTITY */}
       <button
+        type="button"
         onClick={onDecrease}
+        disabled={quantity <= 1}
         aria-label="Decrease quantity"
       >
         <IoRemove />
       </button>
 
+      {/* CURRENT QUANTITY */}
       <span>
         {String(quantity).padStart(2, "0")}
       </span>
 
+      {/* INCREASE QUANTITY */}
       <button
+        type="button"
         onClick={onIncrease}
         aria-label="Increase quantity"
       >

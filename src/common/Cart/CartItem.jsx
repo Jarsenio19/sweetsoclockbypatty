@@ -1,5 +1,12 @@
 
 import { IoTrashOutline } from "react-icons/io5";
+import { useDispatch } from "react-redux";
+
+import {
+  increaseQuantity,
+  decreaseQuantity,
+  removeItem,
+} from "../../redux/Features/Cart/CartSlice";
 
 import QuantityControl from "./QuantityControl";
 
@@ -9,25 +16,26 @@ const getPrice = (price) => {
   return Number(String(price).replace(/[^0-9.]/g, "")) || 0;
 };
 
-const CartItem = ({
-  item,
-  increaseQuantity,
-  decreaseQuantity,
-  removeItem,
-}) => {
+const CartItem = ({ item }) => {
 
+  const dispatch = useDispatch();
+
+  // INCREASE QUANTITY
   const handleIncrease = () => {
-    increaseQuantity(item.name);
+    dispatch(increaseQuantity(item.name));
   };
 
+  // DECREASE QUANTITY
   const handleDecrease = () => {
-    decreaseQuantity(item.name);
+    dispatch(decreaseQuantity(item.name));
   };
 
+  // REMOVE ITEM
   const handleRemove = () => {
-    removeItem(item.name);
+    dispatch(removeItem(item.name));
   };
 
+  // TOTAL PRICE
   const totalPrice = getPrice(item.price) * item.quantity;
 
   return (

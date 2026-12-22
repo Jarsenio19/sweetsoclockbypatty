@@ -13,80 +13,122 @@ const OrderSummary = ({
   discountMessage,
   applyDiscount,
 }) => {
+
   return (
-    <>
+    <aside className="checkout-summary">
 
-      <aside className="checkout-summary">
-        <div className="checkout-summary-inner">
+      <div className="checkout-summary-inner">
 
-          {/* PRODUCTS */}
-          <div className="checkout-products">
-            {cartItems.map((item, index) => (
-              <div
-                className="checkout-product"
-                key={`${item.name}-${index}`}
-              >
-                <div className="checkout-product-image">
-                  <img src={item.image} alt={item.name} />
-                  <span>{item.quantity}</span>
-                </div>
+        {/* PRODUCTS */}
+        <div className="checkout-products">
 
-                <div className="checkout-product-info">
-                  <h4>{item.name}</h4>
-                </div>
+          {cartItems.map((item, index) => (
 
-                <p>
-                  ${(getPrice(item.price) * item.quantity).toFixed(2)}
-                </p>
+            <div
+              className="checkout-product"
+              key={`${item.name}-${index}`}
+            >
+
+              {/* PRODUCT IMAGE */}
+              <div className="checkout-product-image">
+
+                <img
+                  src={item.image}
+                  alt={item.name}
+                />
+
+                <span>{item.quantity}</span>
+
               </div>
-            ))}
+
+              {/* PRODUCT NAME */}
+              <div className="checkout-product-info">
+
+                <h4>{item.name}</h4>
+
+              </div>
+
+              {/* PRODUCT PRICE */}
+              <p>
+                ${(
+                  getPrice(item.price) * item.quantity
+                ).toFixed(2)}
+              </p>
+
+            </div>
+
+          ))}
+
+        </div>
+
+        {/* DISCOUNT CODE */}
+        <div className="checkout-discount">
+
+          <input
+            type="text"
+            placeholder="Discount code or gift card"
+            value={discountCode}
+            onChange={(e) => setDiscountCode(e.target.value)}
+          />
+
+          <button
+            type="button"
+            onClick={applyDiscount}
+          >
+            Apply
+          </button>
+
+        </div>
+
+        {discountMessage && (
+
+          <p className="checkout-discount-message">
+            {discountMessage}
+          </p>
+
+        )}
+
+        {/* TOTALS */}
+        <div className="checkout-totals">
+
+          {/* SUBTOTAL */}
+          <div>
+            <span>Subtotal</span>
+
+            <span>
+              ${subtotal.toFixed(2)}
+            </span>
           </div>
 
-          {/* DISCOUNT */}
-          <div className="checkout-discount">
-            <input
-              type="text"
-              placeholder="Discount code or gift card"
-              value={discountCode}
-              onChange={(e) => setDiscountCode(e.target.value)}
-            />
+          {/* SHIPPING */}
+          <div>
+            <span>Shipping</span>
 
-            <button type="button" onClick={applyDiscount}>
-              Apply
-            </button>
+            <span>
+              {shipping.label}
+            </span>
           </div>
 
-          {discountMessage && (
-            <p className="checkout-discount-message">
-              {discountMessage}
-            </p>
-          )}
+          {/* TOTAL */}
+          <div className="checkout-total">
 
-          {/* TOTALS */}
-          <div className="checkout-totals">
-            <div>
-              <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
-            </div>
+            <span>Total</span>
 
             <div>
-              <span>Shipping</span>
-              <span>{shipping.label}</span>
+              <small>USD</small>
+
+              <strong>
+                ${total.toFixed(2)}
+              </strong>
             </div>
 
-            <div className="checkout-total">
-              <span>Total</span>
-
-              <div>
-                <small>USD</small>
-                <strong>${total.toFixed(2)}</strong>
-              </div>
-            </div>
           </div>
 
         </div>
-      </aside>
-    </>
+
+      </div>
+
+    </aside>
   );
 };
 

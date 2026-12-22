@@ -1,7 +1,12 @@
 
 import './ProductCard.css';
-import { useCart } from '../../context/CartContext';
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+
+import {
+  addToCart,
+  openCart,
+} from '../../redux/Features/Cart/CartSlice';
 
 const ProductCard = ({
   image,
@@ -11,7 +16,9 @@ const ProductCard = ({
   price,
   onClick,
 }) => {
-  const { addToCart } = useCart();
+
+  const dispatch = useDispatch();
+
   const [isHovered, setIsHovered] = useState(false);
 
   // ADD TO CART
@@ -19,12 +26,18 @@ const ProductCard = ({
     e.preventDefault();
     e.stopPropagation();
 
-    addToCart({
-      image,
-      productType,
-      name,
-      price,
-    });
+    dispatch(
+      addToCart({
+        image,
+        hoverImage,
+        productType,
+        name,
+        price,
+      })
+    );
+
+    // OPEN CART
+    dispatch(openCart());
   };
 
   // PRODUCT NAVIGATION
@@ -65,17 +78,26 @@ const ProductCard = ({
         <div className="product-bottom">
 
           <div className="product-type">
-            <span className="fs-100">PRODUCT TYPE</span>
-            <h4 className="fw-regular">{productType}</h4>
+            <span className="fs-100">
+              PRODUCT TYPE
+            </span>
+
+            <h4 className="fw-regular">
+              {productType}
+            </h4>
           </div>
 
           <div className="product-price">
-            <span className="fs-100">PRICE</span>
+
+            <span className="fs-100">
+              PRICE
+            </span>
 
             <div className="price-row">
               <h4 className="price1">{price}</h4>
               <h4 className="price2">{price}</h4>
             </div>
+
           </div>
 
         </div>
@@ -91,6 +113,7 @@ const ProductCard = ({
         </button>
 
       </div>
+
     </div>
   );
 };

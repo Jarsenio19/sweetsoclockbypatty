@@ -1,13 +1,21 @@
 
-import React, { useState } from 'react';
-import { useParams, Navigate } from 'react-router';
-import { carouselCardsData } from '../../data/ProductData';
-import { useCart } from '../../context/CartContext';
-import './ProductDetailsContent.css';
+import React, { useState } from "react";
+import { useParams, Navigate } from "react-router";
+import { useDispatch } from "react-redux";
+
+import { carouselCardsData } from "../../data/ProductData";
+
+import {
+  addToCart,
+  openCart,
+} from "../../redux/Features/Cart/CartSlice";
+
+import "./ProductDetailsContent.css";
 
 const ProductDetailsContent = () => {
 
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   const product = carouselCardsData[Number(id)];
 
@@ -15,10 +23,12 @@ const ProductDetailsContent = () => {
   const [quantity, setQuantity] = useState(1);
   const [isIncludedOpen, setIsIncludedOpen] = useState(false);
 
-  const { addToCart } = useCart();
-
   // INVALID PRODUCT ID
-  if (!Number.isInteger(Number(id)) || Number(id) < 0 || !product) {
+  if (
+    !Number.isInteger(Number(id)) ||
+    Number(id) < 0 ||
+    !product
+  ) {
     return <Navigate to="/" replace />;
   }
 
@@ -30,14 +40,20 @@ const ProductDetailsContent = () => {
 
   // ADD TO CART
   const handleAddToCart = () => {
-    for (let i = 0; i < quantity; i++) {
+
+    dispatch(
       addToCart({
         image: product.image,
+        hoverImage: product.hoverImage,
         productType: product.productType,
         name: product.name,
         price: product.price,
-      });
-    }
+        quantity: quantity,
+      })
+    );
+
+    // OPEN CART
+    dispatch(openCart());
   };
 
   return (
@@ -51,7 +67,7 @@ const ProductDetailsContent = () => {
           {productImages.map((image, index) => (
             <button
               key={index}
-              className={`thumbnail ${selectedImage === index ? 'active' : ''
+              className={`thumbnail ${selectedImage === index ? "active" : ""
                 }`}
               onClick={() => setSelectedImage(index)}
             >
@@ -74,7 +90,6 @@ const ProductDetailsContent = () => {
         </div>
 
       </div>
-
 
       {/* PRODUCT INFORMATION */}
       <div className="product-information">
@@ -107,7 +122,6 @@ const ProductDetailsContent = () => {
 
         </div>
 
-
         {/* DESCRIPTION */}
         <div className="product-description">
 
@@ -121,13 +135,14 @@ const ProductDetailsContent = () => {
 
         </div>
 
-
         {/* WHAT'S INCLUDED */}
         <div className="product-accordion">
 
           <button
             className="accordion-trigger"
-            onClick={() => setIsIncludedOpen(!isIncludedOpen)}
+            onClick={() =>
+              setIsIncludedOpen(!isIncludedOpen)
+            }
             aria-expanded={isIncludedOpen}
           >
 
@@ -136,7 +151,7 @@ const ProductDetailsContent = () => {
             </span>
 
             <span
-              className={`accordion-arrow ${isIncludedOpen ? 'rotated' : ''
+              className={`accordion-arrow ${isIncludedOpen ? "rotated" : ""
                 }`}
             >
               ▼
@@ -158,7 +173,6 @@ const ProductDetailsContent = () => {
 
         </div>
 
-
         {/* PRODUCT TYPE */}
         <div className="product-type">
 
@@ -168,20 +182,22 @@ const ProductDetailsContent = () => {
 
           <p>
             {Array.isArray(product.productType)
-              ? product.productType.join(', ')
+              ? product.productType.join(", ")
               : product.productType}
           </p>
 
         </div>
 
-
         {/* PRODUCT ACTIONS */}
         <div className="product-actions">
 
+          {/* QUANTITY SELECTOR */}
           <div className="quantity-selector">
 
             <button
-              onClick={() => setQuantity(Math.max(1, quantity - 1))}
+              onClick={() =>
+                setQuantity(Math.max(1, quantity - 1))
+              }
               disabled={quantity === 1}
               aria-label="Decrease quantity"
             >
@@ -189,7 +205,7 @@ const ProductDetailsContent = () => {
             </button>
 
             <span>
-              {String(quantity).padStart(2, '0')}
+              {String(quantity).padStart(2, "0")}
             </span>
 
             <button
@@ -201,6 +217,7 @@ const ProductDetailsContent = () => {
 
           </div>
 
+          {/* ADD TO CART */}
           <button
             className="add-to-cart"
             onClick={handleAddToCart}

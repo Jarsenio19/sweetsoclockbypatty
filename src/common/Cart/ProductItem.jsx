@@ -1,28 +1,40 @@
 
 import { IoAdd } from "react-icons/io5";
+import { useDispatch } from "react-redux";
+
+import {
+  addToCart,
+  openCart,
+} from "../../redux/Features/Cart/CartSlice";
 
 import "./ProductItem.css";
 
-const ProductItem = ({ product, addToCart }) => {
+const ProductItem = ({ product }) => {
+
+  const dispatch = useDispatch();
 
   // ADD PRODUCT TO CART
   const handleAddToCart = (e) => {
     e.stopPropagation();
-    addToCart(product);
+
+    dispatch(addToCart(product));
+    dispatch(openCart());
   };
 
   // KEYBOARD ACCESSIBILITY
   const handleKeyDown = (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      addToCart(product);
+
+      dispatch(addToCart(product));
+      dispatch(openCart());
     }
   };
 
   return (
     <div
       className="product-item"
-      onClick={() => addToCart(product)}
+      onClick={handleAddToCart}
       onKeyDown={handleKeyDown}
       role="button"
       tabIndex={0}
@@ -30,6 +42,7 @@ const ProductItem = ({ product, addToCart }) => {
     >
 
       {/* PRODUCT IMAGE */}
+
       <div className="product-item-image">
 
         <img
@@ -38,6 +51,7 @@ const ProductItem = ({ product, addToCart }) => {
         />
 
         {/* ADD BUTTON */}
+
         <button
           type="button"
           className="add-product-btn"
@@ -50,6 +64,7 @@ const ProductItem = ({ product, addToCart }) => {
       </div>
 
       {/* PRODUCT INFORMATION */}
+
       <div className="product-item-info">
 
         <h4>{product.name}</h4>
